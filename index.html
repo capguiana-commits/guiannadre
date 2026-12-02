@@ -9376,7 +9376,12 @@ function abrirDetalheContaFixa(chave) {
         <div class="form-group" style="grid-column:span 2"><label>Aplicar a partir de</label>
           <select id="cf-aplicar-de">
             <option value="">Todos os meses da vigência</option>
+            <optgroup label="A partir de um mês">
             ${g.itens.map(l => `<option value="${l.dtcompra}">${_mesLegivel(l.dtcompra.slice(0,7))} em diante</option>`).join('')}
+            </optgroup>
+            <optgroup label="Somente um mês">
+            ${g.itens.map(l => `<option value="id:${l.id}">Somente ${_mesLegivel(l.dtcompra.slice(0,7))}${l.pago === 'sim' ? ' (pago)' : ''}</option>`).join('')}
+            </optgroup>
           </select>
         </div>
       </div>
@@ -9449,7 +9454,10 @@ async function aplicarAlteracaoContaFixa() {
   const mudarDia = novoDia !== '' && dia >= 1 && dia <= 31;
   if (!mudarCat && !mudarVal && !mudarDia) { alert('Escolha ao menos uma alteração.'); return; }
 
-  const alvos = g.itens.filter(l => !aPartir || l.dtcompra >= aPartir);
+  // "id:<id>" = somente aquele mês; data = daquele mês em diante; vazio = todos.
+  const alvos = aPartir.startsWith('id:')
+    ? g.itens.filter(l => l.id === aPartir.slice(3))
+    : g.itens.filter(l => !aPartir || l.dtcompra >= aPartir);
   if (!alvos.length) { alert('Nenhum lançamento no período escolhido.'); return; }
 
   const resumo = [
@@ -10623,6 +10631,7 @@ async function updateLancamento(opts) {
   if (_empEdit === null) return false;
   const _antPP = _parseParcelas(l.parcela_datas);
   const _antPago = l.pago, _antN = l.parcelas || 1;
+  const _bakLanc = Object.assign({}, l);   // para desfazer na tela se o banco recusar
   l.empresa_id = _empEdit;
   l.dtcompra = document.getElementById('edit-dtcompra').value;
   l.dtprev = document.getElementById('edit-dtprev').value;
@@ -10661,7 +10670,9 @@ async function updateLancamento(opts) {
     l.pago = todas ? 'sim' : 'nao';
     l.dtpago = todas ? (dtpago || dtpagos.filter(Boolean).sort().pop() || '') : '';
   }
-  await sbFetch('lancamentos', 'PATCH', {
+  // [CORREÇÃO] Antes o retorno não era conferido: se o banco recusasse, a tela
+  // mostrava o valor novo, mas ao recarregar voltava o valor anterior.
+  const okEdit = await sbFetch('lancamentos', 'PATCH', {
     empresa_id: l.empresa_id,
     dtcompra: l.dtcompra, dtprev: l.dtprev, nf: l.nf,
     forn: l.forn, prod: l.prod, valor: l.valor,
@@ -10671,6 +10682,13 @@ async function updateLancamento(opts) {
     subcat: l.subcat,
     parcela_datas: l.parcela_datas
   }, `?id=eq.${l.id}`);
+  if (!okEdit) {
+    Object.keys(l).forEach(k => { if (!(k in _bakLanc)) delete l[k]; });
+    Object.assign(l, _bakLanc);
+    bumpDbVer();
+    alert('❌ Não foi possível salvar a alteração no banco de dados.' + sbErroDetalhe());
+    return false;
+  }
   bumpDbVer();
   closeModal('modal-lanc'); renderLancamentos(); renderApagar(); renderPagas();
   return true;
