@@ -826,6 +826,129 @@ th.ef-th { padding:8px 8px 8px 12px; }
 #dre-tabela-wrap .dfc-table th.dre-pct-th { padding-left:2px; padding-right:12px; border-right:1px solid #f0eeec; }
 #dre-tabela-wrap .dre-row-subtotal td.dre-pct, #dre-tabela-wrap .dre-row-final td.dre-pct { font-weight:700; color:#78716c; }
 .dre-cell-click:hover { background:#eef3fa; }
+/* ══ DETALHAMENTO DE VALORES (drill-down do DRE, DFC, Análises e Fluxo Diário) ══ */
+#modal-dre-detalhe .modal.dd-modal { width:980px; max-width:96vw; padding:0; display:flex; flex-direction:column; overflow:hidden; position:relative; max-height:92vh; }
+.dd-head { display:flex; align-items:flex-start; gap:14px; padding:20px 24px 16px; border-bottom:1px solid #f0eeec; }
+.dd-ico { width:44px; height:44px; border-radius:12px; background:#fff1e6; color:#ea580c; display:flex; align-items:center; justify-content:center; flex:0 0 44px; }
+.dd-ico svg { width:21px; height:21px; }
+.dd-ico.in { background:#dcfce7; color:#15803d; }
+.dd-ico.out { background:#fee2e2; color:#dc2626; }
+.dd-htxt { flex:1; min-width:0; }
+.dd-eyebrow { font-size:10.5px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:#a8a29e; }
+#modal-dre-detalhe .dd-title { font-size:19px; font-weight:800; color:#1c1917; margin:3px 0 0; line-height:1.3; padding:0; }
+.dd-crumb { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.dd-chip { font-size:11.5px; font-weight:600; color:#57534e; background:#f5f5f4; border:1px solid #ebe8e5; border-radius:999px; padding:3px 10px; }
+.dd-x { border:none; background:transparent; width:36px; height:36px; border-radius:10px; color:#78716c; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:0 0 36px; }
+.dd-x svg { width:18px; height:18px; }
+.dd-x:hover { background:#f5f5f4; color:#1c1917; }
+.dd-body { padding:18px 24px 0; overflow-y:auto; flex:1; min-height:0; }
+.dd-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.dd-kpi { border:1px solid #e7e5e4; border-radius:12px; padding:12px 14px 12px 16px; background:#fff; position:relative; overflow:hidden; }
+.dd-kpi::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--k,#d6d3d1); }
+.dd-kpi .l { font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#78716c; }
+.dd-kpi .v { font-family:'DM Mono',monospace; font-size:19px; font-weight:700; color:var(--kv,#1c1917); margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-feature-settings:'tnum' 1; }
+.dd-kpi .n { font-size:11.5px; color:#a8a29e; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dd-bar { height:5px; border-radius:99px; background:#f0eeec; margin-top:8px; overflow:hidden; }
+.dd-bar i { display:block; height:100%; background:#16a34a; border-radius:99px; }
+.dd-tools { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+.dd-search { flex:1; min-width:220px; position:relative; }
+.dd-search input { width:100%; border:1.5px solid #e7e5e4; border-radius:10px; padding:8px 12px 8px 35px; font-size:13px; font-family:inherit; background:#fff; box-sizing:border-box; }
+.dd-search input:focus { outline:none; border-color:#fdba74; box-shadow:0 0 0 3px #fff1e6; }
+.dd-search svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#a8a29e; pointer-events:none; }
+.dd-seg { display:inline-flex; background:#f5f5f4; border-radius:10px; padding:3px; gap:2px; }
+.dd-seg button { border:none; background:none; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; color:#78716c; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.dd-seg button.on { background:#fff; color:#1c1917; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+.dd-seg button .c { font-weight:600; color:#a8a29e; margin-left:4px; }
+.dd-tw { border:1px solid #e7e5e4; border-radius:12px; overflow:auto; max-height:44vh; }
+.dd-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+.dd-table th { position:sticky; top:0; background:#fafaf9; z-index:1; text-align:left; font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#78716c; padding:10px 12px; border-bottom:1px solid #e7e5e4; white-space:nowrap; cursor:pointer; user-select:none; }
+.dd-table th:hover { color:#1c1917; }
+.dd-table th.r, .dd-table td.r { text-align:right; }
+.dd-table th.nos { cursor:default; }
+.dd-table th .ar { opacity:.3; margin-left:4px; font-size:9px; }
+.dd-table th.on { color:#1c1917; }
+.dd-table th.on .ar { opacity:1; color:#ea580c; }
+.dd-table td { padding:10px 12px; border-bottom:1px solid #f5f4f2; vertical-align:middle; color:#292524; }
+.dd-table tbody tr { transition:background .12s; }
+.dd-table tbody tr:hover td { background:#fffaf5; }
+.dd-table tbody tr:last-child td { border-bottom:none; }
+.dd-date { font-family:'DM Mono',monospace; font-size:12.5px; font-weight:600; white-space:nowrap; color:#1c1917; }
+.dd-dow { font-size:11px; color:#a8a29e; text-transform:capitalize; margin-top:1px; }
+.dd-nome { font-weight:600; color:#1c1917; }
+.dd-nome.vazio { color:#a8a29e; font-style:italic; font-weight:500; }
+.dd-meta { font-size:11.5px; color:#a8a29e; margin-top:2px; }
+.dd-orig { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#57534e; white-space:nowrap; }
+.dd-orig i { width:7px; height:7px; border-radius:50%; background:var(--o,#a8a29e); flex:0 0 7px; }
+.dd-st { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap; }
+.dd-st::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.dd-st.ok { background:#dcfce7; color:#166534; }
+.dd-st.pp { background:#fef2f2; color:#b91c1c; }
+.dd-st.pr { background:#eff6ff; color:#1d4ed8; }
+.dd-st.nt { background:#f5f5f4; color:#57534e; }
+.dd-st-m { display:none !important; }
+.dd-d-curta { display:none; }
+.dd-val { font-family:'DM Mono',monospace; font-weight:700; white-space:nowrap; text-align:right; color:#1c1917; font-feature-settings:'tnum' 1; }
+.dd-val.neg { color:#dc2626; }
+.dd-val.pos { color:#15803d; }
+.dd-acts { white-space:nowrap; text-align:right; width:1%; }
+.dd-ib { width:31px; height:31px; border-radius:8px; border:1px solid transparent; background:transparent; color:#78716c; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:.12s; vertical-align:middle; }
+.dd-ib svg { width:15px; height:15px; }
+.dd-ib:hover { background:#f5f5f4; border-color:#e7e5e4; color:#1c1917; }
+.dd-ib.del:hover { background:#fef2f2; border-color:#fecaca; color:#dc2626; }
+.dd-ib.cc:hover { background:#fff1e6; border-color:#fed7aa; color:#c2410c; }
+.dd-table tfoot td { position:sticky; bottom:0; background:#fafaf9; border-top:1px solid #e7e5e4; font-weight:700; padding:11px 12px; color:#57534e; font-size:12.5px; }
+.dd-empty { padding:44px 16px; text-align:center; color:#a8a29e; font-size:13px; }
+.dd-empty b { display:block; color:#57534e; font-size:14px; margin-bottom:4px; }
+.dd-empty .dd-btn { margin-top:12px; }
+.dd-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 24px; border-top:1px solid #f0eeec; margin-top:16px; flex-wrap:wrap; background:#fff; }
+.dd-foot .l, .dd-foot .rr { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.dd-hint { font-size:11.5px; color:#a8a29e; }
+.dd-btn { border:1.5px solid #e7e5e4; background:#fff; color:#44403c; border-radius:10px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.dd-btn svg { width:15px; height:15px; }
+.dd-btn:hover { background:#fafaf9; border-color:#d6d3d1; }
+.dd-btn:disabled { opacity:.6; cursor:wait; }
+.dd-btn.pri { background:#ea580c; border-color:#ea580c; color:#fff; }
+.dd-btn.pri:hover { background:#f97316; border-color:#f97316; }
+.dd-btn.dan { background:#dc2626; border-color:#dc2626; color:#fff; }
+.dd-btn.dan:hover { background:#b91c1c; border-color:#b91c1c; }
+/* Sobreposição dentro da janela (confirmar exclusão / editar lançamento DFC) */
+.dd-ov { position:absolute; inset:0; background:rgba(28,25,23,.42); display:none; align-items:center; justify-content:center; z-index:5; padding:20px; }
+.dd-ov.open { display:flex; }
+.dd-dlg { background:#fff; border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.28); width:460px; max-width:100%; padding:22px 22px 18px; }
+.dd-dlg-ico { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; background:#fef2f2; color:#dc2626; }
+.dd-dlg-ico.edit { background:#fff1e6; color:#ea580c; }
+.dd-dlg-ico svg { width:20px; height:20px; }
+.dd-dlg h4 { margin:0 0 4px; font-size:16px; font-weight:800; color:#1c1917; }
+.dd-dlg p { margin:0 0 14px; font-size:13px; color:#78716c; line-height:1.55; }
+.dd-dlg .dd-warn { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:8px 11px; font-size:12.5px; }
+.dd-resumo { border:1px solid #e7e5e4; border-radius:11px; padding:11px 13px; background:#fafaf9; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; font-size:13px; }
+.dd-dlg .acts { display:flex; justify-content:flex-end; gap:8px; }
+.dd-dlg label { display:block; font-size:11px; font-weight:800; color:#57534e; margin:0 0 5px; text-transform:uppercase; letter-spacing:.4px; }
+.dd-dlg input, .dd-dlg textarea { width:100%; border:1.5px solid #e7e5e4; border-radius:10px; padding:8px 11px; font-size:13px; font-family:inherit; margin-bottom:12px; box-sizing:border-box; background:#fff; }
+.dd-dlg input:focus, .dd-dlg textarea:focus { outline:none; border-color:#fdba74; box-shadow:0 0 0 3px #fff1e6; }
+.dd-dlg .g2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.dd-toast { position:absolute; left:50%; bottom:84px; transform:translateX(-50%) translateY(10px); background:#1c1917; color:#fff; padding:9px 16px; border-radius:10px; font-size:13px; font-weight:600; opacity:0; pointer-events:none; transition:.22s; z-index:6; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,.2); }
+.dd-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.dd-toast.err { background:#b91c1c; }
+@media (max-width:900px) {
+  #modal-dre-detalhe .modal.dd-modal { padding:0 !important; }
+  .dd-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .dd-kpi .v { font-size:16px; }
+  .dd-table .dd-c-orig, .dd-table .dd-c-st { display:none; }
+  .dd-st-m { display:inline-flex !important; margin-top:5px; font-size:10.5px; padding:2px 8px; }
+  .dd-table td, .dd-table th { padding-left:9px; padding-right:9px; }
+  .dd-ib { width:28px; height:28px; }
+  .dd-d-full, .dd-dow { display:none; } .dd-d-curta { display:inline; }
+  .dd-table { font-size:12.5px; } .dd-val { font-size:12px; } .dd-nome { word-break:break-word; }
+  .dd-table th { white-space:normal; font-size:9.5px; letter-spacing:.3px; }
+  .dd-table th .ar { display:none; }
+  .dd-acts { padding-left:2px !important; padding-right:6px !important; }
+  .dd-acts .dd-ib { display:flex; margin:1px 0 1px auto; }
+  .dd-seg { width:100%; } .dd-seg button { flex:1; }
+  .dd-head, .dd-body, .dd-foot { padding-left:16px; padding-right:16px; }
+  .dd-tw { max-height:none; }
+  .dd-hint { display:none; }
+}
 .fluxo-risco td { background:#fef2f2 !important; }
 
 
@@ -6815,23 +6938,47 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
   </div>
 </div>
 
-<!-- ══ MODAL DETALHE DE CONTA DO DRE ══ -->
+<!-- ══ MODAL DETALHAMENTO DE VALORES (DRE, DFC, Análises, Fluxo Diário) ══ -->
 <div class="modal-overlay" id="modal-dre-detalhe">
-  <div class="modal" style="width:800px;">
-    <div class="modal-title" id="dre-detalhe-title" style="margin-bottom:16px;">Detalhe da Conta</div>
-    <div class="grid4" id="dre-detalhe-kpis" style="margin-bottom:16px;"></div>
-    <div style="max-height:50vh;overflow-y:auto">
-      <table class="dfc-table" style="width:100%">
-        <thead><tr>
-          <th style="text-align:left">Data</th><th style="text-align:left">Fornecedor / Cliente</th>
-          <th style="text-align:left">Item</th><th>Situação</th><th>Valor</th>
-        </tr></thead>
-        <tbody id="dre-detalhe-tbody"></tbody>
-      </table>
+  <div class="modal dd-modal" role="dialog" aria-modal="true" aria-labelledby="dre-detalhe-title">
+    <div class="dd-head">
+      <div class="dd-ico" id="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg></div>
+      <div class="dd-htxt">
+        <div class="dd-eyebrow" id="dd-eyebrow">Detalhamento</div>
+        <div class="modal-title dd-title" id="dre-detalhe-title">Detalhe da Conta</div>
+        <div class="dd-crumb" id="dd-crumb"></div>
+      </div>
+      <button class="dd-x" onclick="ddFechar()" title="Fechar (Esc)" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('modal-dre-detalhe')">Fechar</button>
+    <div class="dd-body">
+      <div class="dd-kpis" id="dd-kpis"></div>
+      <div class="dd-tools">
+        <div class="dd-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>
+          <input id="dd-busca" type="search" placeholder="Buscar por fornecedor, cliente, item, valor…" oninput="ddBuscar(this.value)" autocomplete="off" />
+        </div>
+        <div class="dd-seg" id="dd-seg"></div>
+      </div>
+      <div class="dd-tw">
+        <table class="dd-table">
+          <thead id="dd-thead"></thead>
+          <tbody id="dre-detalhe-tbody"></tbody>
+          <tfoot id="dd-tfoot"></tfoot>
+        </table>
+      </div>
     </div>
+    <div class="dd-foot">
+      <div class="l">
+        <button class="dd-btn" onclick="ddExportarCsv()" title="Baixar a lista em planilha (CSV)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar</button>
+        <button class="dd-btn" onclick="ddImprimir()" title="Gerar PDF / imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+        <span class="dd-hint">Dica: clique duas vezes numa linha para editar.</span>
+      </div>
+      <div class="rr">
+        <button class="dd-btn" onclick="ddFechar()">Fechar</button>
+      </div>
+    </div>
+    <div class="dd-ov" id="dd-ov" onclick="if(event.target===this)ddFecharOv()"><div id="dd-ov-body" style="width:100%;display:flex;justify-content:center"></div></div>
+    <div class="dd-toast" id="dd-toast"></div>
   </div>
 </div>
 
@@ -15720,7 +15867,7 @@ function renderAnaliseSubcategoria() {
     if (!catId) return;
     const chave = (l.subcat && getDfcSubCat(l.subcat) === catId) ? l.subcat : SEM_SUB(catId);
     acumula(chave, m, (l.valor||0), {
-      tipo:'receber', data:dtRef, nome:getClienteNome(l.cliente),
+      tipo:'receber', origem:'receber', id:l.id, data:dtRef, nome:getClienteNome(l.cliente),
       prod: l.prod ? getProdVendaNome(l.prod) : '', valor:l.valor||0,
       status: l.recebido === 'sim' ? 'Recebido' : 'A Receber'
     });
@@ -15738,7 +15885,7 @@ function renderAnaliseSubcategoria() {
     if (!catId) return;
     const chave = (l.subcat && getDfcSubCat(l.subcat) === catId) ? l.subcat : SEM_SUB(catId);
     acumula(chave, m, (l.valor||0), {
-      tipo:'pagar', data:dtRef, nome:getFornNome(l.forn),
+      tipo:'pagar', origem: l._cartao ? 'cartao' : 'pagar', id:l.id, data:dtRef, nome:getFornNome(l.forn),
       prod: l.prod ? getProdNome(l.prod) : '', valor:l.valor||0,
       status: l.pago === 'sim' ? 'Pago' : 'A Pagar'
     });
@@ -15754,7 +15901,7 @@ function renderAnaliseSubcategoria() {
     if (!catId) return;
     const chave = (l.subcat && getDfcSubCat(l.subcat) === catId) ? l.subcat : SEM_SUB(catId);
     acumula(chave, m, (l.valor||0), {
-      tipo:'dfc', data:l.data, nome:(l.desc||'Lançamento DFC'),
+      tipo:'dfc', origem:'dfc', id:l.id, data:l.data, nome:(l.desc||'Lançamento DFC'),
       prod:'', valor:l.valor||0, status:'DFC'
     });
   });
@@ -15866,53 +16013,491 @@ function renderAnaliseSubcategoria() {
   </table>`;
 }
 
+
+// ══════════════════════════════════════════════════════════════════
+// DETALHAMENTO DE VALORES (drill-down)
+// Janela única aberta ao clicar nos números do DRE, da DFC, das Análises
+// por Categoria/Subcategoria e do Fluxo de Caixa Diário. Mostra os
+// lançamentos que compõem o valor, com busca, filtro, ordenação,
+// exportação e ações de Editar / Excluir em cada linha.
+// Cada tela informa, em "reabrir", como se redesenhar e reabrir a janela
+// depois de uma edição/exclusão — assim os números ficam sempre atualizados.
+// ══════════════════════════════════════════════════════════════════
+let _dd = null;               // estado da janela aberta
+let _ddKeep = null;           // filtros preservados ao reabrir após editar/excluir
+let _ddAguardaEdicao = false; // true enquanto o formulário de edição está aberto
+const DD_MODAIS_EDICAO = ['modal-lanc', 'modal-lancreceber', 'modal-novo-lanc'];
+
+const DD_SVG = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const DD_ICO = {
+  edit: DD_SVG('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+  del:  DD_SVG('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'),
+  card: DD_SVG('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>'),
+  conta: DD_SVG('<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/>'),
+  in:   DD_SVG('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
+  out:  DD_SVG('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
+  dia:  DD_SVG('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>')
+};
+
+const DD_ORIGENS = {
+  pagar:   { rot: 'Contas a Pagar',    cor: '#dc2626' },
+  receber: { rot: 'Contas a Receber',  cor: '#16a34a' },
+  dfc:     { rot: 'Lançamento DFC',    cor: '#2563eb' },
+  cartao:  { rot: 'Cartão de crédito', cor: '#ea580c' },
+  fatura:  { rot: 'Fatura do cartão',  cor: '#ea580c' }
+};
+
+function ddEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function ddNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function ddConfirmado(st) { return /^(pago|recebido)$/i.test(String(st || '').trim()); }
+function ddStatusCls(st) {
+  const s = String(st || '').toLowerCase();
+  if (s === 'pago' || s === 'recebido') return 'ok';
+  if (s === 'a pagar') return 'pp';
+  if (s === 'a receber') return 'pr';
+  return 'nt';
+}
+function ddStatusTxt(st) {
+  const s = String(st || '').toLowerCase();
+  return ({ 'a pagar': 'A pagar', 'a receber': 'A receber', 'pago': 'Pago', 'recebido': 'Recebido', 'dfc': 'Avulso' })[s] || (st || '—');
+}
+function ddDiaSemana(d) {
+  if (!d) return '';
+  const [y, m, dd] = d.split('-').map(Number);
+  const dt = new Date(y, (m || 1) - 1, dd || 1);
+  return isNaN(dt) ? '' : dt.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+}
+
+// Descobre o registro original (tabela + linha) por trás de um item da lista
+function ddFonte(it) {
+  if (!it || !it.id) return { tipo: it ? (it.origem || '') : '', reg: null };
+  if (it.origem === 'cartao') {
+    const cid = String(it.id).replace(/^cc:/, '');
+    return { tipo: 'cartao', reg: (db.cartao_despesas || []).find(d => d.id === cid) || null };
+  }
+  if (it.origem === 'pagar') {
+    const l = (db.lancamentos || []).find(x => x.id === it.id) || null;
+    return { tipo: l && l.cartao_fatura ? 'fatura' : 'pagar', reg: l };
+  }
+  if (it.origem === 'receber') return { tipo: 'receber', reg: (db.lancreceber || []).find(x => x.id === it.id) || null };
+  if (it.origem === 'dfc') return { tipo: 'dfc', reg: (db.dfc_lans || []).find(x => x.id === it.id) || null };
+  return { tipo: it.origem || '', reg: null };
+}
+
+// cfg: { eyebrow, titulo, chips[], itens[], modo:'status'|'fluxo'|'realizado', tom:'in'|'out'|'', mostrarCat, reabrir() }
+// item: { origem, id, data, nome, prod, catId, parc, valor, status, dir:'in'|'out' }
+function ddAbrir(cfg) {
+  const keep = _ddKeep;
+  _dd = {
+    cfg,
+    itens: (cfg.itens || []).map(it => Object.assign({}, it)),
+    filtro: keep ? keep.filtro : 'todos',
+    busca: keep ? keep.busca : '',
+    sort: keep ? keep.sort : { k: 'data', dir: 1 },
+    vis: []
+  };
+  const ico = document.getElementById('dd-ico');
+  if (ico) {
+    ico.className = 'dd-ico' + (cfg.tom ? ' ' + cfg.tom : '');
+    ico.innerHTML = cfg.modo === 'fluxo' ? DD_ICO.dia : (cfg.tom === 'in' ? DD_ICO.in : cfg.tom === 'out' ? DD_ICO.out : DD_ICO.conta);
+  }
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('dd-eyebrow', cfg.eyebrow || 'Detalhamento');
+  set('dre-detalhe-title', cfg.titulo || 'Detalhe');
+  const crumb = document.getElementById('dd-crumb');
+  if (crumb) crumb.innerHTML = (cfg.chips || []).filter(Boolean).map(c => `<span class="dd-chip">${ddEsc(c)}</span>`).join('');
+  const busca = document.getElementById('dd-busca');
+  if (busca) busca.value = _dd.busca;
+  ddFecharOv();
+  ddRender();
+  openModal('modal-dre-detalhe');
+}
+
+function ddRender() {
+  if (!_dd) return;
+  const { cfg, itens } = _dd;
+  const modo = cfg.modo || 'status';
+  const soma = arr => arr.reduce((s, it) => s + (Number(it.valor) || 0), 0);
+  const kpi = (l, v, n, cor, corV, extra) =>
+    `<div class="dd-kpi" style="--k:${cor}${corV ? ';--kv:' + corV : ''}"><div class="l">${l}</div><div class="v" title="${ddEsc(v)}">${ddEsc(v)}</div>${n ? `<div class="n" title="${ddEsc(n)}">${ddEsc(n)}</div>` : ''}${extra || ''}</div>`;
+  const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+
+  // ── Indicadores (sempre sobre o total do valor clicado) ──
+  let kpis = '', segs = [];
+  if (modo === 'fluxo') {
+    const ent = itens.filter(i => i.dir === 'in'), sai = itens.filter(i => i.dir !== 'in');
+    const vE = soma(ent), vS = soma(sai), r = vE - vS;
+    kpis = kpi('Lançamentos', String(itens.length), `${plural(ent.length, 'entrada', 'entradas')} · ${plural(sai.length, 'saída', 'saídas')}`, '#a8a29e')
+      + kpi('Entradas', fmtBRL(vE), 'receitas do dia', '#16a34a', '#15803d')
+      + kpi('Saídas', fmtBRL(vS), 'despesas do dia', '#dc2626', '#dc2626')
+      + kpi('Resultado', (r < 0 ? '− ' : '') + fmtBRL(Math.abs(r)), r >= 0 ? 'sobra de caixa' : 'falta de caixa', r >= 0 ? '#16a34a' : '#dc2626', r >= 0 ? '#15803d' : '#dc2626');
+    segs = [['todos', 'Todos', itens.length], ['in', 'Entradas', ent.length], ['out', 'Saídas', sai.length]];
+  } else if (modo === 'realizado') {
+    const tot = soma(itens);
+    const maior = itens.reduce((m, it) => (!m || Math.abs(it.valor) > Math.abs(m.valor)) ? it : m, null);
+    kpis = kpi('Lançamentos', String(itens.length), 'movimentos no período', '#a8a29e')
+      + kpi('Total realizado', fmtBRL(tot), cfg.tom === 'in' ? 'valor efetivamente recebido' : 'valor efetivamente pago', cfg.tom === 'in' ? '#16a34a' : '#dc2626')
+      + kpi('Ticket médio', fmtBRL(itens.length ? tot / itens.length : 0), 'por lançamento', '#2563eb')
+      + kpi('Maior lançamento', fmtBRL(maior ? maior.valor : 0), maior ? (maior.nome && maior.nome !== '—' ? maior.nome : fmtDate(maior.data)) : '—', '#ea580c');
+    segs = [];
+  } else {
+    const conf = itens.filter(i => ddConfirmado(i.status)), pend = itens.filter(i => !ddConfirmado(i.status));
+    const tot = soma(itens), vC = soma(conf), vP = tot - vC;
+    const pct = Math.abs(tot) > 0.005 ? Math.max(0, Math.min(100, vC / tot * 100)) : 0;
+    kpis = kpi('Lançamentos', String(itens.length), `${plural(conf.length, 'confirmado', 'confirmados')} · ${plural(pend.length, 'pendente', 'pendentes')}`, '#a8a29e')
+      + kpi('Total do período', fmtBRL(tot), 'soma dos lançamentos', '#ea580c')
+      + kpi('Já confirmado', fmtBRL(vC), `${pct.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}% do total`, '#16a34a', '#15803d', `<div class="dd-bar"><i style="width:${pct.toFixed(1)}%"></i></div>`)
+      + kpi('Ainda pendente', fmtBRL(vP), pend.length ? plural(pend.length, 'lançamento em aberto', 'lançamentos em aberto') : 'nada em aberto', '#d97706', '#d97706');
+    segs = [['todos', 'Todos', itens.length], ['conf', 'Confirmados', conf.length], ['pend', 'Pendentes', pend.length]];
+  }
+  const kEl = document.getElementById('dd-kpis'); if (kEl) kEl.innerHTML = kpis;
+  const sEl = document.getElementById('dd-seg');
+  if (sEl) {
+    sEl.style.display = segs.length ? '' : 'none';
+    sEl.innerHTML = segs.map(([k, rot, n]) => `<button class="${_dd.filtro === k ? 'on' : ''}" onclick="ddFiltro('${k}')">${rot}<span class="c">${n}</span></button>`).join('');
+  }
+
+  // ── Filtro + busca + ordenação ──
+  const q = ddNorm(_dd.busca.trim());
+  const catNome = it => (cfg.mostrarCat !== false && it.catId) ? getDreCatNome(it.catId) : '';
+  const vis = itens.filter(it => {
+    const f = _dd.filtro;
+    if (f === 'conf' && !ddConfirmado(it.status)) return false;
+    if (f === 'pend' && ddConfirmado(it.status)) return false;
+    if (f === 'in' && it.dir !== 'in') return false;
+    if (f === 'out' && it.dir === 'in') return false;
+    if (q) {
+      const o = DD_ORIGENS[ddFonte(it).tipo];
+      const txt = ddNorm([it.nome, it.prod, it.parc, it.catId ? getDreCatNome(it.catId) : '', ddStatusTxt(it.status), o ? o.rot : '', fmtDate(it.data), fmtBRL(it.valor)].join(' '));
+      if (!txt.includes(q)) return false;
+    }
+    return true;
+  });
+  const { k, dir } = _dd.sort;
+  const chave = it => k === 'valor' ? (Number(it.valor) || 0)
+    : k === 'nome' ? ddNorm(it.nome)
+    : k === 'status' ? ddStatusTxt(it.status)
+    : k === 'origem' ? (DD_ORIGENS[ddFonte(it).tipo] || {}).rot || ''
+    : (it.data || '');
+  vis.sort((a, b) => { const va = chave(a), vb = chave(b); return ((va < vb ? -1 : va > vb ? 1 : 0) * dir) || (a.data || '').localeCompare(b.data || ''); });
+  _dd.vis = vis;
+
+  // ── Cabeçalho ──
+  const cols = [['data', 'Data'], ['nome', modo === 'fluxo' ? 'Cliente / Fornecedor' : 'Fornecedor / Cliente'], ['origem', 'Origem', 'dd-c-orig'], ['status', 'Situação', 'dd-c-st'], ['valor', 'Valor', 'r'], ['', '', 'nos r']];
+  const thead = document.getElementById('dd-thead');
+  if (thead) thead.innerHTML = '<tr>' + cols.map(([ck, rot, cls]) => {
+    if (!ck) return `<th class="${cls || ''}" style="width:1%"></th>`;
+    const on = k === ck;
+    return `<th class="${cls || ''}${on ? ' on' : ''}" onclick="ddOrdenar('${ck}')" title="Ordenar por ${rot.toLowerCase()}">${rot}<span class="ar">${on ? (dir > 0 ? '▲' : '▼') : '▲▼'}</span></th>`;
+  }).join('') + '</tr>';
+
+  // ── Linhas ──
+  const tbody = document.getElementById('dre-detalhe-tbody');
+  const tfoot = document.getElementById('dd-tfoot');
+  if (!tbody) return;
+  if (!itens.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="dd-empty"><b>Nenhum lançamento compõe este valor</b>Os lançamentos podem ter sido excluídos ou reclassificados.</td></tr>`;
+    if (tfoot) tfoot.innerHTML = '';
+    return;
+  }
+  if (!vis.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="dd-empty"><b>Nada encontrado</b>Nenhum lançamento corresponde à busca ou ao filtro.<br><button class="dd-btn" onclick="ddLimparFiltros()">Limpar filtros</button></td></tr>`;
+    if (tfoot) tfoot.innerHTML = '';
+    return;
+  }
+  tbody.innerHTML = vis.map((it, i) => {
+    const f = ddFonte(it);
+    const o = DD_ORIGENS[f.tipo] || { rot: '—', cor: '#d6d3d1' };
+    const temNome = it.nome && it.nome !== '—';
+    const vazio = it.origem === 'receber' ? 'Sem cliente informado' : it.origem === 'dfc' ? 'Sem descrição' : 'Sem fornecedor informado';
+    const meta = [it.prod, catNome(it), it.parc].filter(x => x && x !== '—').map(ddEsc).join(' · ');
+    const v = Number(it.valor) || 0;
+    let valHtml;
+    if (modo === 'fluxo') valHtml = `<td class="dd-val ${it.dir === 'in' ? 'pos' : 'neg'}">${it.dir === 'in' ? '+ ' : '− '}${fmtBRL(Math.abs(v))}</td>`;
+    else valHtml = `<td class="dd-val${v < 0 ? ' neg' : ''}">${fmtBRL(v)}</td>`;
+    let acoes;
+    if (!f.reg) acoes = `<span class="dd-hint" title="Registro de origem não encontrado">—</span>`;
+    else if (f.tipo === 'cartao' || f.tipo === 'fatura')
+      acoes = `<button class="dd-ib cc" onclick="ddIrCartao(${i})" title="Abrir no cartão de crédito (editar/excluir por lá)">${DD_ICO.card}</button>`;
+    else acoes = `<button class="dd-ib" onclick="ddEditar(${i})" title="Editar lançamento">${DD_ICO.edit}</button><button class="dd-ib del" onclick="ddExcluir(${i})" title="Excluir lançamento">${DD_ICO.del}</button>`;
+    return `<tr ondblclick="ddEditar(${i})">
+      <td><div class="dd-date"><span class="dd-d-full">${fmtDate(it.data)}</span><span class="dd-d-curta">${fmtDate(it.data).slice(0, 5)}</span></div><div class="dd-dow">${ddDiaSemana(it.data)}</div></td>
+      <td>${temNome ? `<div class="dd-nome">${ddEsc(it.nome)}</div>` : `<div class="dd-nome vazio">${vazio}</div>`}${meta ? `<div class="dd-meta">${meta}</div>` : ''}<span class="dd-st dd-st-m ${ddStatusCls(it.status)}">${ddStatusTxt(it.status)}</span></td>
+      <td class="dd-c-orig"><span class="dd-orig" style="--o:${o.cor}"><i></i>${o.rot}</span></td>
+      <td class="dd-c-st"><span class="dd-st ${ddStatusCls(it.status)}">${ddStatusTxt(it.status)}</span></td>
+      ${valHtml}
+      <td class="dd-acts">${acoes}</td>
+    </tr>`;
+  }).join('');
+
+  if (tfoot) {
+    let totTxt;
+    if (modo === 'fluxo') {
+      const r = vis.reduce((s, it) => s + (it.dir === 'in' ? 1 : -1) * (Number(it.valor) || 0), 0);
+      totTxt = `<td class="dd-val ${r >= 0 ? 'pos' : 'neg'}">${r >= 0 ? '+ ' : '− '}${fmtBRL(Math.abs(r))}</td>`;
+    } else totTxt = `<td class="dd-val">${fmtBRL(soma(vis))}</td>`;
+    const rot = vis.length === itens.length ? `Total · ${plural(vis.length, 'lançamento', 'lançamentos')}` : `Total filtrado · ${vis.length} de ${itens.length} lançamentos`;
+    tfoot.innerHTML = `<tr><td colspan="2">${rot}</td><td class="dd-c-orig"></td><td class="dd-c-st"></td>${totTxt}<td></td></tr>`;
+  }
+}
+
+function ddFiltro(f) { if (!_dd) return; _dd.filtro = f; ddRender(); }
+function ddBuscar(v) { if (!_dd) return; _dd.busca = v || ''; ddRender(); }
+function ddOrdenar(k) {
+  if (!_dd) return;
+  _dd.sort = _dd.sort.k === k ? { k, dir: -_dd.sort.dir } : { k, dir: k === 'valor' ? -1 : 1 };
+  ddRender();
+}
+function ddLimparFiltros() {
+  if (!_dd) return;
+  _dd.filtro = 'todos'; _dd.busca = '';
+  const b = document.getElementById('dd-busca'); if (b) b.value = '';
+  ddRender();
+}
+function ddFechar() { ddFecharOv(); closeModal('modal-dre-detalhe'); }
+
+let _ddToastT = null;
+function ddToast(msg, erro) {
+  const t = document.getElementById('dd-toast');
+  if (!t) { if (erro) alert(msg); return; }
+  t.textContent = msg;
+  t.className = 'dd-toast show' + (erro ? ' err' : '');
+  clearTimeout(_ddToastT);
+  _ddToastT = setTimeout(() => { t.className = 'dd-toast' + (erro ? ' err' : ''); }, erro ? 4200 : 2400);
+}
+function ddAbrirOv(html) {
+  const ov = document.getElementById('dd-ov'), b = document.getElementById('dd-ov-body');
+  if (!ov || !b) return;
+  b.innerHTML = html; ov.classList.add('open');
+}
+function ddFecharOv() {
+  const ov = document.getElementById('dd-ov');
+  if (ov) ov.classList.remove('open');
+  if (_dd) { _dd.excluir = null; _dd.editDfc = null; }
+}
+
+// Redesenha a tela de origem e reabre a janela com os números atualizados
+function ddReabrir() {
+  if (!_dd || typeof _dd.cfg.reabrir !== 'function') return;
+  _ddKeep = { filtro: _dd.filtro, busca: _dd.busca, sort: _dd.sort };
+  try { _dd.cfg.reabrir(); }
+  catch (e) { console.error('[detalhamento] erro ao atualizar', e); }
+  finally { _ddKeep = null; }
+}
+function ddAtualizarListas(tipo) {
+  const fns = tipo === 'pagar' ? ['renderLancamentos', 'renderApagar', 'renderPagas']
+    : tipo === 'receber' ? ['renderLancReceber', 'renderAReceber', 'renderRecebido']
+    : ['renderDfcLancamentos'];
+  fns.forEach(n => { try { if (typeof window[n] === 'function') window[n](); } catch (e) { console.warn('[detalhamento]', n, e); } });
+}
+
+// ── Editar ──
+function ddEdicaoAberta() {
+  return DD_MODAIS_EDICAO.some(id => { const el = document.getElementById(id); return el && el.classList.contains('open'); });
+}
+function ddEditar(i) {
+  const it = _dd && _dd.vis[i]; if (!it) return;
+  const f = ddFonte(it);
+  if (!f.reg) { ddToast('Lançamento não encontrado — ele pode ter sido excluído.', true); return; }
+  if (f.tipo === 'cartao' || f.tipo === 'fatura') { ddIrCartao(i); return; }
+  if (f.tipo === 'dfc') { ddEditarDfc(f.reg); return; }
+  // Fecha o detalhe, abre o formulário completo de edição e, quando ele
+  // for fechado (salvando ou cancelando), reabre o detalhe atualizado.
+  _ddAguardaEdicao = true;
+  closeModal('modal-dre-detalhe');
+  try { if (f.tipo === 'pagar') editLancamento(f.reg.id); else editLancReceber(f.reg.id); }
+  catch (e) { console.error('[detalhamento] erro ao abrir edição', e); }
+  setTimeout(() => { if (_ddAguardaEdicao && !ddEdicaoAberta()) { _ddAguardaEdicao = false; ddReabrir(); } }, 80);
+}
+(function ddObservarEdicao() {
+  if (typeof MutationObserver === 'undefined') return;
+  const obs = new MutationObserver(() => {
+    if (!_ddAguardaEdicao || ddEdicaoAberta()) return;
+    _ddAguardaEdicao = false;
+    setTimeout(ddReabrir, 30);
+  });
+  const ligar = () => DD_MODAIS_EDICAO.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
+})();
+
+// Edição rápida de lançamento avulso da DFC (data, valor, descrição, obs.)
+function ddEditarDfc(l) {
+  _dd.editDfc = l.id;
+  const sub = l.subcat && typeof getDfcSubNome === 'function' ? ' → ' + getDfcSubNome(l.subcat) : '';
+  ddAbrirOv(`<div class="dd-dlg" role="dialog">
+    <div class="dd-dlg-ico edit">${DD_ICO.edit}</div>
+    <h4>Editar lançamento DFC</h4>
+    <p>${ddEsc(getDfcCatNome(l.cat) + sub)}</p>
+    <div class="g2">
+      <div><label for="dd-dfc-data">Data</label><input type="date" id="dd-dfc-data" value="${ddEsc(l.data || '')}"></div>
+      <div><label for="dd-dfc-valor">Valor (R$)</label><input type="number" step="0.01" id="dd-dfc-valor" value="${ddEsc(l.valor != null ? l.valor : '')}"></div>
+    </div>
+    <label for="dd-dfc-desc">Descrição</label><input id="dd-dfc-desc" value="${ddEsc(l.desc || '')}" placeholder="Ex.: Tarifa bancária">
+    <label for="dd-dfc-obs">Observação</label><textarea id="dd-dfc-obs" rows="2">${ddEsc(l.obs || '')}</textarea>
+    <div class="acts"><button class="dd-btn" onclick="ddFecharOv()">Cancelar</button><button class="dd-btn pri" id="dd-dfc-salvar" onclick="ddSalvarDfc()">Salvar alterações</button></div>
+  </div>`);
+  setTimeout(() => { const el = document.getElementById('dd-dfc-valor'); if (el) el.focus(); }, 40);
+}
+async function ddSalvarDfc() {
+  const id = _dd && _dd.editDfc;
+  const l = id ? (db.dfc_lans || []).find(x => x.id === id) : null;
+  if (!l) { ddFecharOv(); return; }
+  const data = document.getElementById('dd-dfc-data').value;
+  const valor = parseFloat(document.getElementById('dd-dfc-valor').value);
+  const desc = document.getElementById('dd-dfc-desc').value.trim();
+  const obs = document.getElementById('dd-dfc-obs').value;
+  if (!data || !valor) { ddToast('Informe a data e o valor.', true); return; }
+  const btn = document.getElementById('dd-dfc-salvar');
+  if (btn) { btn.disabled = true; btn.textContent = 'Salvando…'; }
+  const ok = await sbFetch('dfc_lancamentos', 'PATCH', { data, valor, desc, obs }, `?id=eq.${l.id}`);
+  if (!ok) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Salvar alterações'; }
+    alert('❌ Não foi possível salvar a alteração no banco de dados.' + (typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : ''));
+    return;
+  }
+  Object.assign(l, { data, valor, desc, obs });
+  if (typeof bumpDbVer === 'function') bumpDbVer();
+  ddAtualizarListas('dfc');
+  ddFecharOv();
+  ddReabrir();
+  ddToast('Alterações salvas.');
+}
+
+// ── Excluir ──
+function ddExcluir(i) {
+  const it = _dd && _dd.vis[i]; if (!it) return;
+  const f = ddFonte(it);
+  if (!f.reg) { ddToast('Lançamento não encontrado — ele pode já ter sido excluído.', true); return; }
+  if (f.tipo === 'cartao' || f.tipo === 'fatura') { ddIrCartao(i); return; }
+  _dd.excluir = { f };
+  const o = DD_ORIGENS[f.tipo] || { rot: '' };
+  const r = f.reg;
+  const nParc = Number(r.parcelas) || 1;
+  const nome = it.nome && it.nome !== '—' ? it.nome : (f.tipo === 'dfc' ? (r.desc || 'Lançamento DFC') : 'Lançamento sem nome');
+  const dataReg = r.dtcompra || r.dtvenda || r.data || it.data;
+  ddAbrirOv(`<div class="dd-dlg" role="alertdialog">
+    <div class="dd-dlg-ico">${DD_ICO.del}</div>
+    <h4>Excluir este lançamento?</h4>
+    <p>Ele será removido de <b>${o.rot}</b> e deixará de aparecer em todos os relatórios (DRE, DFC, fluxo de caixa e análises). Esta ação não pode ser desfeita.</p>
+    ${nParc > 1 ? `<p class="dd-warn">⚠ Este lançamento tem <b>${nParc} parcelas</b> — todas serão excluídas, não apenas a exibida aqui.</p>` : ''}
+    <div class="dd-resumo"><div><div class="dd-nome">${ddEsc(nome)}</div><div class="dd-meta">${fmtDate(dataReg)} · ${o.rot}</div></div><div class="dd-val">${fmtBRL(r.valor)}</div></div>
+    <div class="acts"><button class="dd-btn" onclick="ddFecharOv()">Cancelar</button><button class="dd-btn dan" id="dd-btn-del" onclick="ddConfirmarExclusao()">${DD_ICO.del}Excluir lançamento</button></div>
+  </div>`);
+}
+async function ddConfirmarExclusao() {
+  const x = _dd && _dd.excluir; if (!x) return;
+  const MAP = { pagar: ['lancamentos', 'lancamentos'], receber: ['lancreceber', 'lancreceber'], dfc: ['dfc_lancamentos', 'dfc_lans'] };
+  const m = MAP[x.f.tipo]; if (!m) { ddFecharOv(); return; }
+  const btn = document.getElementById('dd-btn-del');
+  if (btn) { btn.disabled = true; btn.textContent = 'Excluindo…'; }
+  const id = x.f.reg.id;
+  const ok = await sbFetch(m[0], 'DELETE', null, `?id=eq.${id}`);
+  if (!ok) {
+    ddFecharOv();
+    alert('❌ Não foi possível excluir o lançamento no banco de dados.' + (typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : ''));
+    return;
+  }
+  db[m[1]] = (db[m[1]] || []).filter(r => r.id !== id);
+  if (typeof bumpDbVer === 'function') bumpDbVer();
+  ddAtualizarListas(x.f.tipo);
+  ddFecharOv();
+  ddReabrir();
+  ddToast('Lançamento excluído.');
+}
+
+// Despesas de cartão são editadas na tela do cartão (fatura)
+function ddIrCartao(i) {
+  const it = _dd && _dd.vis[i]; if (!it) return;
+  const f = ddFonte(it);
+  let chave = '';
+  if (f.tipo === 'fatura' && f.reg) chave = f.reg.cartao_fatura;
+  else if (f.tipo === 'cartao' && f.reg && typeof ccChave === 'function') chave = ccChave(f.reg.cartao_id, f.reg.fatura);
+  if (!chave || typeof ccIrParaFatura !== 'function') { ddToast('Não foi possível localizar a fatura deste cartão.', true); return; }
+  ddFechar();
+  ccIrParaFatura(chave);
+}
+
+// ── Exportar / imprimir ──
+function ddLinhasExport() {
+  const modo = (_dd.cfg.modo || 'status');
+  return _dd.vis.map(it => {
+    const o = DD_ORIGENS[ddFonte(it).tipo] || { rot: '' };
+    const v = (modo === 'fluxo' && it.dir !== 'in' ? -1 : 1) * (Number(it.valor) || 0);
+    return [fmtDate(it.data), it.nome && it.nome !== '—' ? it.nome : '', it.prod || '', it.catId ? getDreCatNome(it.catId) : '', it.parc || '', o.rot, ddStatusTxt(it.status), v];
+  });
+}
+function ddExportarCsv() {
+  if (!_dd) return;
+  const num = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const linhas = [['Data', 'Fornecedor / Cliente', 'Item', 'Categoria', 'Parcela', 'Origem', 'Situação', 'Valor (R$)']]
+    .concat(ddLinhasExport().map(r => r.slice(0, 7).concat(num(r[7]))));
+  const csv = '﻿' + linhas.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const nome = (_dd.cfg.titulo || 'detalhamento').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `${nome || 'detalhamento'}.csv`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  ddToast('Planilha exportada.');
+}
+function ddImprimir() {
+  if (!_dd) return;
+  const cfg = _dd.cfg;
+  const linhas = ddLinhasExport();
+  const total = linhas.reduce((s, r) => s + r[7], 0);
+  const dataHoje = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const kpis = [...document.querySelectorAll('#dd-kpis .dd-kpi')].map(k =>
+    `<div class="k"><div class="l">${ddEsc(k.querySelector('.l').textContent)}</div><div class="v">${ddEsc(k.querySelector('.v').textContent)}</div></div>`).join('');
+  const rows = linhas.map(r => `<tr><td>${r[0]}</td><td>${ddEsc(r[1] || '—')}${r[2] || r[4] ? `<div class="m">${ddEsc([r[2], r[4]].filter(Boolean).join(' · '))}</div>` : ''}</td><td>${ddEsc(r[5])}</td><td>${ddEsc(r[6])}</td><td class="n${r[7] < 0 ? ' neg' : ''}">${fmtBRL(r[7])}</td></tr>`).join('');
+  const css = `*{margin:0;padding:0;box-sizing:border-box}@page{size:A4;margin:12mm}body{font-family:Arial,sans-serif;color:#1f2937;padding:18px 22px;font-size:11px}
+    .h{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:10px;border-bottom:2px solid #ea580c;margin-bottom:12px}
+    .logo{font-size:18px;font-weight:800;color:#ea580c}.t{font-size:14px;font-weight:700;margin-top:3px}.s{font-size:10px;color:#78716c;margin-top:2px}
+    .meta{text-align:right;font-size:9px;color:#a8a29e;line-height:1.5}
+    .ks{display:flex;gap:8px;margin-bottom:12px}.k{flex:1;border:1px solid #e7e5e4;border-radius:6px;padding:7px 9px}.k .l{font-size:8px;font-weight:700;text-transform:uppercase;color:#78716c}.k .v{font-family:"Courier New",monospace;font-size:12px;font-weight:700;margin-top:3px}
+    table{width:100%;border-collapse:collapse}th{background:#faf9f7;text-align:left;padding:6px 8px;font-size:9px;text-transform:uppercase;color:#57534e;border-bottom:2px solid #e7e5e4}
+    td{padding:5px 8px;border-bottom:1px solid #f0eeec;vertical-align:top}.m{color:#a8a29e;font-size:9px;margin-top:1px}
+    .n{text-align:right;font-family:"Courier New",monospace;font-weight:700;white-space:nowrap}.neg{color:#dc2626}th:last-child{text-align:right}
+    tfoot td{font-weight:700;border-top:1.5px solid #d6d3d1;border-bottom:none;background:#faf9f7}
+    .f{margin-top:14px;padding-top:7px;border-top:1px solid #f5f4f2;font-size:9px;color:#a8a29e;text-align:center}`;
+  const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>' + ddEsc(cfg.titulo) + ' — C@P Consultoria</title><style>' + css + '</style></head><body>'
+    + `<div class="h"><div><div class="logo">C@P</div><div class="t">${ddEsc(cfg.titulo)}</div><div class="s">${ddEsc([cfg.eyebrow].concat(cfg.chips || []).filter(Boolean).join(' · '))}</div></div><div class="meta"><div>Emitido em: ${dataHoje}</div><div>Sistema de Gestão C@P Consultoria</div></div></div>`
+    + `<div class="ks">${kpis}</div>`
+    + `<table><thead><tr><th>Data</th><th>Fornecedor / Cliente</th><th>Origem</th><th>Situação</th><th>Valor</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Nenhum lançamento.</td></tr>'}</tbody>`
+    + `<tfoot><tr><td colspan="4">Total · ${linhas.length} lançamento(s)</td><td class="n${total < 0 ? ' neg' : ''}">${fmtBRL(total)}</td></tr></tfoot></table>`
+    + `<div class="f">C@P Consultoria — Sistema de Gestão Financeira · Gerado em ${dataHoje}</div>`
+    + '<' + 'script>window.onload=function(){window.print()}<' + '/script></body></html>';
+  const win = window.open('', '_blank', 'width=1000,height=760');
+  if (!win) { alert('Permita pop-ups para este site para gerar o PDF.'); return; }
+  win.document.write(html); win.document.close();
+}
+
+// Esc fecha a confirmação ou a janela de detalhe
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const m = document.getElementById('modal-dre-detalhe');
+  if (!m || !m.classList.contains('open') || ddEdicaoAberta()) return;
+  const ov = document.getElementById('dd-ov');
+  if (ov && ov.classList.contains('open')) ddFecharOv(); else ddFechar();
+});
+
 // Drill-down: clique em um valor abre os lançamentos que o compõem.
-// Reutiliza o mesmo modal já usado pela Análise por Categoria.
 function abrirDetalheAscSub(chave, mes) {
   const lista = (_ascItensCache[mes] && _ascItensCache[mes][chave]) ? [..._ascItensCache[mes][chave]] : [];
-  const titulo = chave.startsWith('cat::')
-    ? `${getDfcCatNome(chave.slice(5))} — (Sem subcategoria)`
-    : `${getDfcCatNome(getDfcSubCat(chave))} → ${getDfcSubNome(chave)}`;
-  const itens = lista.sort((a,b) => (a.data||'').localeCompare(b.data||''));
-
-  const titleEl = document.getElementById('dre-detalhe-title');
-  if (titleEl) titleEl.textContent = `${titulo} — ${meses[mes]} / ${_ascAnoCache}`;
-
-  const total = itens.reduce((s,it) => s + (it.valor||0), 0);
-  const confirmado = itens.filter(it => it.status === 'Recebido' || it.status === 'Pago')
-    .reduce((s,it) => s + (it.valor||0), 0);
-  const pendente = total - confirmado;
-
-  const kpisEl = document.getElementById('dre-detalhe-kpis');
-  if (kpisEl) {
-    kpisEl.innerHTML = `
-      <div class="card kpi"><div class="kpi-val">${itens.length}</div><div class="kpi-lbl">Lançamentos</div></div>
-      <div class="card kpi"><div class="kpi-val">${fmtBRL(total)}</div><div class="kpi-lbl">Total do período</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#166534">${fmtBRL(confirmado)}</div><div class="kpi-lbl">Já confirmado</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#d97706">${fmtBRL(pendente)}</div><div class="kpi-lbl">Ainda pendente</div></div>`;
-  }
-
-  const tbody = document.getElementById('dre-detalhe-tbody');
-  if (tbody) {
-    tbody.innerHTML = itens.length
-      ? itens.map(it => {
-          let badge;
-          if (it.status === 'Recebido' || it.status === 'Pago') badge = `<span class="badge badge-green">${it.status}</span>`;
-          else if (it.status === 'A Receber') badge = `<span class="badge" style="background:#dbeafe;color:#1e6fad;font-weight:600">${it.status}</span>`;
-          else if (it.status === 'DFC') badge = `<span class="badge badge-blue">${it.status}</span>`;
-          else badge = `<span class="badge badge-red">${it.status}</span>`;
-          return `<tr>
-            <td>${fmtDate(it.data)}</td>
-            <td>${it.nome || '—'}</td>
-            <td>${it.prod || '—'}</td>
-            <td>${badge}</td>
-            <td style="font-family:DM Mono,monospace;text-align:right">${fmtBRL(it.valor)}</td>
-          </tr>`;
-        }).join('')
-      : '<tr><td colspan="5" class="empty-state">Nenhum lançamento encontrado.</td></tr>';
-  }
-
-  openModal('modal-dre-detalhe');
+  const catId = chave.startsWith('cat::') ? chave.slice(5) : getDfcSubCat(chave);
+  const nomeSub = chave.startsWith('cat::') ? '(Sem subcategoria)' : getDfcSubNome(chave);
+  const entrada = getDfcCatTipo(catId) === 'entrada';
+  ddAbrir({
+    eyebrow: 'Análise por subcategoria · Detalhamento',
+    titulo: nomeSub,
+    chips: [`${meses[mes]} / ${_ascAnoCache}`, getDfcCatNome(catId), entrada ? 'Entrada' : 'Saída'],
+    itens: lista, modo: 'status', tom: entrada ? 'in' : 'out', mostrarCat: false,
+    reabrir: () => { renderAnaliseSubcategoria(); abrirDetalheAscSub(chave, mes); }
+  });
 }
 
 // Gera o PDF da Análise por Subcategoria, no mesmo layout do relatório
@@ -16322,8 +16907,8 @@ function renderDfc() {
   const gPadraoSai = grupos.find(g=>g.id==='custos')   || saidaGrupos[0]   || null;
   const OUT_ENT = '__out_ent', OUT_SAI = '__out_sai';
 
-  const dados = {}; const transfM = {};
-  for (let m = 1; m <= 12; m++) { dados[m] = {}; grupos.forEach(g => dados[m][g.id] = 0); dados[m][OUT_ENT] = 0; dados[m][OUT_SAI] = 0; transfM[m] = 0; }
+  const dados = {}; const transfM = {}; const itensDfc = {};
+  for (let m = 1; m <= 12; m++) { dados[m] = {}; itensDfc[m] = {}; grupos.forEach(g => dados[m][g.id] = 0); dados[m][OUT_ENT] = 0; dados[m][OUT_SAI] = 0; transfM[m] = 0; }
 
   const { movs, semConta } = _dfcMovimentosCaixa();
   const iniAno = `${ano}-01-01`;
@@ -16344,7 +16929,9 @@ function renderDfc() {
       gid = pad ? pad.id : (mv.tipo === 'entrada' ? OUT_ENT : OUT_SAI);
     }
     dados[m][gid] += mv.valor;
+    (itensDfc[m][gid] = itensDfc[m][gid] || []).push(_dfcItemDetalhe(mv));
   });
+  _dfcItensCache = itensDfc; _dfcAnoCache = ano;
 
   const hoje = today();
   const anoHoje = parseInt(hoje.slice(0,4)), mesHoje = parseInt(hoje.slice(5,7));
@@ -16386,9 +16973,18 @@ function renderDfc() {
   };
   const celSaldo = (v, m) => futuro(m) ? `<td class="dfc-fut">—</td>` : `<td class="${v < 0 ? 'neg' : ''}">${fmtBRL(v)}</td>`;
   const mesesHeader = MESES_ABR.slice(1).map((m, i) => `<th class="${ano === anoHoje && i + 1 === mesHoje ? 'mes-atual' : ''}">${m}</th>`).join('') + '<th class="dfc-col-total">Total</th>';
+  // Células dos grupos: clicáveis, abrem os lançamentos que compõem o valor
+  const celG = (v, m, gid) => {
+    if (futuro(m)) return `<td class="dfc-fut">—</td>`;
+    if (Math.abs(v) <= 0.004) return `<td><span class="dfc-val-zero">—</span></td>`;
+    return `<td class="dre-cell-click" onclick="abrirDetalheDfc('${gid}',${m})" title="Ver lançamentos">${fmtDfcVal(v)}</td>`;
+  };
   const linhaGrupo = (g, cls) => {
     const tot = Array.from({length:12},(_,i)=>dados[i+1][g.id]).reduce((a,b)=>a+b,0);
-    return `<tr class="dfc-row-sub ${cls}"><td>${g.nome}</td>${Array.from({length:12},(_,i)=>cel(dados[i+1][g.id], i+1)).join('')}<td class="dfc-col-total">${tot>0.004?fmtDfcVal(tot):'<span class="dfc-val-zero">—</span>'}</td></tr>`;
+    const totCel = tot > 0.004
+      ? `<td class="dfc-col-total dre-cell-click" onclick="abrirDetalheDfc('${g.id}','total')" title="Ver lançamentos do ano">${fmtDfcVal(tot)}</td>`
+      : `<td class="dfc-col-total"><span class="dfc-val-zero">—</span></td>`;
+    return `<tr class="dfc-row-sub ${cls}"><td>${g.nome}</td>${Array.from({length:12},(_,i)=>celG(dados[i+1][g.id], i+1, g.id)).join('')}${totCel}</tr>`;
   };
   const linhaExtra = (rot, key, cls) => {
     const tot = Array.from({length:12},(_,i)=>dados[i+1][key]).reduce((a,b)=>a+b,0);
@@ -16444,6 +17040,41 @@ function renderDfc() {
   wrap.innerHTML = html;
   if (_av) _av.innerHTML = avisos;
   // Gráfico oculto a pedido — não é mais desenhado.
+}
+
+// ── Drill-down da DFC (fluxo de caixa realizado) ──
+let _dfcItensCache = null, _dfcAnoCache = null;
+function _dfcItemDetalhe(mv) {
+  const p = mv.p || {};
+  const parc = p.totalParc > 1 ? `Parcela ${p.parcIdx}/${p.totalParc}` : '';
+  if (mv.tipo === 'entrada') return {
+    origem: 'receber', id: p.lancId, data: mv.data, nome: getClienteNome(p.cliente),
+    prod: p.prod ? getProdVendaNome(p.prod) : '', catId: p.catId || null, parc, valor: mv.valor, status: 'Recebido'
+  };
+  return {
+    origem: 'pagar', id: p.lancId, data: mv.data, nome: getFornNome(p.forn),
+    prod: p.cartaoFatura ? 'Fatura do cartão' : (p.prod ? getProdNome(p.prod) : ''), catId: p.catId || null, parc, valor: mv.valor, status: 'Pago'
+  };
+}
+function abrirDetalheDfc(gid, mes) {
+  if (!_dfcItensCache) return;
+  let itens = [], periodoTxt;
+  if (mes === 'total') {
+    for (let m = 1; m <= 12; m++) itens = itens.concat(_dfcItensCache[m][gid] || []);
+    periodoTxt = `Ano ${_dfcAnoCache}`;
+  } else {
+    itens = _dfcItensCache[mes][gid] || [];
+    periodoTxt = `${meses[mes]} / ${_dfcAnoCache}`;
+  }
+  const g = db.dre_grupos.find(x => x.id === gid);
+  const entrada = g ? g.tipo === 'entrada' : gid === '__out_ent';
+  ddAbrir({
+    eyebrow: 'DFC · Fluxo de caixa realizado',
+    titulo: g ? g.nome : (entrada ? 'Outras entradas' : 'Outras saídas'),
+    chips: [periodoTxt, entrada ? 'Entradas (valores recebidos)' : 'Saídas (valores pagos)', 'Regime de caixa'],
+    itens, modo: 'realizado', tom: entrada ? 'in' : 'out', mostrarCat: true,
+    reabrir: () => { renderDfc(); abrirDetalheDfc(gid, mes); }
+  });
 }
 
 function renderDfcChart(ent, sai, saldo, futuro) {
@@ -17436,7 +18067,7 @@ function renderDre() {
       valoresMes[m][grupoId] += vSin;
       if (catId && valoresCatMes[m][catId] !== undefined) valoresCatMes[m][catId] += vSin;
       itensMes[m][grupoId].push({
-        tipo: 'receber', data: dtRef, nome: getClienteNome(l.cliente),
+        tipo: 'receber', origem: 'receber', id: l.id, data: dtRef, nome: getClienteNome(l.cliente),
         prod: l.prod ? getProdVendaNome(l.prod) : '', valor: vSin,
         status: l.recebido === 'sim' ? 'Recebido' : 'A Receber', catId: catId || null
       });
@@ -17459,7 +18090,7 @@ function renderDre() {
       valoresMes[m][grupoId] += vSin;
       if (catId && valoresCatMes[m][catId] !== undefined) valoresCatMes[m][catId] += vSin;
       itensMes[m][grupoId].push({
-        tipo: 'pagar', data: dtRef, nome: getFornNome(l.forn),
+        tipo: 'pagar', origem: l._cartao ? 'cartao' : 'pagar', id: l.id, data: dtRef, nome: getFornNome(l.forn),
         prod: l.prod ? getProdNome(l.prod) : '', valor: vSin,
         status: l.pago === 'sim' ? 'Pago' : 'A Pagar', catId: catId || null
       });
@@ -17773,7 +18404,7 @@ function renderAnaliseCategoria() {
     if (!catId || !valoresMes[catId]) return;
     valoresMes[catId][m] += (l.valor || 0);
     itensMes[m][catId].push({
-      tipo: 'receber', data: dtRef, nome: getClienteNome(l.cliente),
+      tipo: 'receber', origem: 'receber', id: l.id, data: dtRef, nome: getClienteNome(l.cliente),
       prod: l.prod ? getProdVendaNome(l.prod) : '', valor: l.valor || 0,
       status: l.recebido === 'sim' ? 'Recebido' : 'A Receber'
     });
@@ -17789,7 +18420,7 @@ function renderAnaliseCategoria() {
     if (!catId || !valoresMes[catId]) return;
     valoresMes[catId][m] += (l.valor || 0);
     itensMes[m][catId].push({
-      tipo: 'pagar', data: dtRef, nome: getFornNome(l.forn),
+      tipo: 'pagar', origem: l._cartao ? 'cartao' : 'pagar', id: l.id, data: dtRef, nome: getFornNome(l.forn),
       prod: l.prod ? getProdNome(l.prod) : '', valor: l.valor || 0,
       status: l.pago === 'sim' ? 'Pago' : 'A Pagar'
     });
@@ -17912,10 +18543,7 @@ function acMesesTodos(mostrar) {
 function abrirDetalheAcCategoria(catId, mes) {
   if (!_acItensCache) return;
   const cat = db.dfc_cats.find(c => c.id === catId);
-  const nomeCat = cat ? cat.nome : 'Categoria';
-
-  let itens = [];
-  let periodoTxt = '';
+  let itens = [], periodoTxt;
   if (mes === 'total') {
     for (let m = 1; m <= 12; m++) itens = itens.concat(_acItensCache[m][catId] || []);
     periodoTxt = `Ano ${_acAnoCache}`;
@@ -17923,46 +18551,15 @@ function abrirDetalheAcCategoria(catId, mes) {
     itens = _acItensCache[mes][catId] || [];
     periodoTxt = `${meses[mes]} / ${_acAnoCache}`;
   }
-  itens = [...itens].sort((a, b) => (a.data || '').localeCompare(b.data || ''));
-
-  const titleEl = document.getElementById('dre-detalhe-title');
-  if (titleEl) titleEl.textContent = `${nomeCat} — ${periodoTxt}`;
-
-  const total = itens.reduce((s, it) => s + it.valor, 0);
-  const totalConfirmado = itens.filter(it => it.status === 'Recebido' || it.status === 'Pago').reduce((s, it) => s + it.valor, 0);
-  const totalPendente = total - totalConfirmado;
-
-  const kpisEl = document.getElementById('dre-detalhe-kpis');
-  if (kpisEl) {
-    kpisEl.innerHTML = `
-      <div class="card kpi"><div class="kpi-val">${itens.length}</div><div class="kpi-lbl">Lançamentos</div></div>
-      <div class="card kpi"><div class="kpi-val">${fmtBRL(total)}</div><div class="kpi-lbl">Total do período</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#166534">${fmtBRL(totalConfirmado)}</div><div class="kpi-lbl">Já confirmado</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#d97706">${fmtBRL(totalPendente)}</div><div class="kpi-lbl">Ainda pendente</div></div>`;
-  }
-
-  const tbody = document.getElementById('dre-detalhe-tbody');
-  if (tbody) {
-    if (!itens.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Nenhum lançamento encontrado.</td></tr>';
-    } else {
-      tbody.innerHTML = itens.map(it => {
-        let badge;
-        if (it.status === 'Recebido' || it.status === 'Pago') badge = `<span class="badge badge-green">${it.status}</span>`;
-        else if (it.status === 'A Receber') badge = `<span class="badge" style="background:#dbeafe;color:#1e6fad;font-weight:600">${it.status}</span>`;
-        else badge = `<span class="badge badge-red">${it.status}</span>`;
-        return `<tr>
-          <td>${fmtDate(it.data)}</td>
-          <td>${it.nome || '—'}</td>
-          <td>${it.prod || '—'}</td>
-          <td>${badge}</td>
-          <td style="font-family:DM Mono,monospace;text-align:right">${fmtBRL(it.valor)}</td>
-        </tr>`;
-      }).join('');
-    }
-  }
-
-  openModal('modal-dre-detalhe');
+  const grupo = cat && cat.grupo ? db.dre_grupos.find(g => g.id === cat.grupo) : null;
+  const entrada = getDfcCatTipo(catId) === 'entrada';
+  ddAbrir({
+    eyebrow: 'Análise por categoria · Detalhamento',
+    titulo: cat ? cat.nome : 'Categoria',
+    chips: [periodoTxt, grupo ? grupo.nome : '', 'Regime de competência'],
+    itens, modo: 'status', tom: entrada ? 'in' : 'out', mostrarCat: false,
+    reabrir: () => { renderAnaliseCategoria(); abrirDetalheAcCategoria(catId, mes); }
+  });
 }
 
 // Gera o PDF da Análise por Categoria (usa a tabela já renderizada em tela,
@@ -18038,14 +18635,13 @@ function fmtDrePercent(v) {
 function abrirDetalheDreGrupo(grupoId, mes, catId) {
   if (!_dreItensCache) return;
   const grupo = db.dre_grupos.find(g => g.id === grupoId);
-  let nomeGrupo = grupo ? grupo.nome : 'Conta';
+  let titulo = grupo ? grupo.nome : 'Conta';
+  let chipCat = '';
   if (catId) {
-    if (catId === '__sem_categoria__') nomeGrupo += ' — (Sem categoria)';
-    else { const c = db.dfc_cats.find(x => x.id === catId); if (c) nomeGrupo += ' — ' + c.nome; }
+    if (catId === '__sem_categoria__') { titulo = '(Sem categoria)'; chipCat = grupo ? grupo.nome : ''; }
+    else { const c = db.dfc_cats.find(x => x.id === catId); if (c) { titulo = c.nome; chipCat = grupo ? grupo.nome : ''; } }
   }
-
-  let itens = [];
-  let periodoTxt = '';
+  let itens = [], periodoTxt;
   if (mes === 'total') {
     for (let m = 1; m <= 12; m++) itens = itens.concat(_dreItensCache[m][grupoId] || []);
     periodoTxt = `Ano ${_dreAnoCache}`;
@@ -18053,49 +18649,15 @@ function abrirDetalheDreGrupo(grupoId, mes, catId) {
     itens = _dreItensCache[mes][grupoId] || [];
     periodoTxt = `${meses[mes]} / ${_dreAnoCache}`;
   }
-  if (catId) {
-    itens = itens.filter(it => catId === '__sem_categoria__' ? !it.catId : it.catId === catId);
-  }
-  itens = [...itens].sort((a, b) => (a.data || '').localeCompare(b.data || ''));
-
-  const titleEl = document.getElementById('dre-detalhe-title');
-  if (titleEl) titleEl.textContent = `${nomeGrupo} — ${periodoTxt}`;
-
-  const total = itens.reduce((s, it) => s + it.valor, 0);
-  const totalConfirmado = itens.filter(it => it.status === 'Recebido' || it.status === 'Pago').reduce((s, it) => s + it.valor, 0);
-  const totalPendente = total - totalConfirmado;
-
-  const kpisEl = document.getElementById('dre-detalhe-kpis');
-  if (kpisEl) {
-    kpisEl.innerHTML = `
-      <div class="card kpi"><div class="kpi-val">${itens.length}</div><div class="kpi-lbl">Lançamentos</div></div>
-      <div class="card kpi"><div class="kpi-val">${fmtBRL(total)}</div><div class="kpi-lbl">Total do período</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#166534">${fmtBRL(totalConfirmado)}</div><div class="kpi-lbl">Já confirmado</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#d97706">${fmtBRL(totalPendente)}</div><div class="kpi-lbl">Ainda pendente</div></div>`;
-  }
-
-  const tbody = document.getElementById('dre-detalhe-tbody');
-  if (tbody) {
-    if (!itens.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Nenhum lançamento encontrado.</td></tr>';
-    } else {
-      tbody.innerHTML = itens.map(it => {
-        let badge;
-        if (it.status === 'Recebido' || it.status === 'Pago') badge = `<span class="badge badge-green">${it.status}</span>`;
-        else if (it.status === 'A Receber') badge = `<span class="badge" style="background:#dbeafe;color:#1e6fad;font-weight:600">${it.status}</span>`;
-        else badge = `<span class="badge badge-red">${it.status}</span>`;
-        return `<tr>
-          <td>${fmtDate(it.data)}</td>
-          <td>${it.nome || '—'}</td>
-          <td>${it.prod || '—'}</td>
-          <td>${badge}</td>
-          <td style="font-family:DM Mono,monospace;text-align:right">${fmtBRL(it.valor)}</td>
-        </tr>`;
-      }).join('');
-    }
-  }
-
-  openModal('modal-dre-detalhe');
+  if (catId) itens = itens.filter(it => catId === '__sem_categoria__' ? !it.catId : it.catId === catId);
+  const tom = grupo && grupo.tipo === 'entrada' ? 'in' : (grupo && grupo.tipo === 'saida' ? 'out' : '');
+  ddAbrir({
+    eyebrow: catId ? 'DRE · Detalhamento da categoria' : 'DRE · Detalhamento da conta',
+    titulo,
+    chips: [periodoTxt, chipCat, 'Regime de competência'],
+    itens, modo: 'status', tom, mostrarCat: !catId,
+    reabrir: () => { renderDre(); abrirDetalheDreGrupo(grupoId, mes, catId); }
+  });
 }
 
 function renderDreChart(grupos, gruposValor, linhaCalc, ultimoSubtotalId) {
@@ -18432,7 +18994,7 @@ function _fcdMovimentos(ano, mes, base, bancoSel) {
     const d = parseInt(data.slice(8, 10));
     if (!porDia[d] || !valor) return;
     if (tipo === 'rec') porDia[d].rec += valor; else porDia[d].desp += valor;
-    porDia[d].itens.push(Object.assign({ tipo, valor }, item));
+    porDia[d].itens.push(Object.assign({ tipo, valor, data }, item));
   };
   const okBanco = b => !bancoSel || b === bancoSel;
   const parcTxt = p => p.totalParc > 1 ? ` (${p.parcIdx}/${p.totalParc})` : '';
@@ -18441,12 +19003,12 @@ function _fcdMovimentos(ano, mes, base, bancoSel) {
     db.lancreceber.forEach(l => {
       if (!okBanco(l.banco || '')) return;
       const catId = l.cat_dre || ((db.prodvenda.find(x => x.id === l.prod) || {}).cat) || '';
-      add(l.dtvenda || l.dtcompra, 'rec', l.valor || 0, { nome: getClienteNome(l.cliente), catId, status: l.recebido === 'sim' ? 'Recebido' : 'A receber' });
+      add(l.dtvenda || l.dtcompra, 'rec', l.valor || 0, { origem: 'receber', id: l.id, nome: getClienteNome(l.cliente), catId, status: l.recebido === 'sim' ? 'Recebido' : 'A receber' });
     });
     db.lancamentos.forEach(l => {
       if (!okBanco(l.banco || '')) return;
       const catId = l.cat_dre || ((db.produtos.find(x => x.id === l.prod) || {}).cat) || '';
-      add(l.dtcompra, 'desp', l.valor || 0, { nome: getFornNome(l.forn), catId, status: l.pago === 'sim' ? 'Pago' : 'A pagar' });
+      add(l.dtcompra, 'desp', l.valor || 0, { origem: 'pagar', id: l.id, nome: getFornNome(l.forn), catId, status: l.pago === 'sim' ? 'Pago' : 'A pagar' });
     });
     return porDia;
   }
@@ -18458,12 +19020,12 @@ function _fcdMovimentos(ano, mes, base, bancoSel) {
   parcRec.forEach(p => {
     if (!okBanco(p.banco)) return;
     add(realizado ? p.dtrecebido : p.venc, 'rec', p.valParc || 0,
-      { nome: getClienteNome(p.cliente) + parcTxt(p), catId: p.catId, status: p.isRecebido ? 'Recebido' : 'A receber' });
+      { origem: 'receber', id: p.lancId, nome: getClienteNome(p.cliente) + parcTxt(p), catId: p.catId, status: p.isRecebido ? 'Recebido' : 'A receber' });
   });
   parcPag.forEach(p => {
     if (!okBanco(p.banco)) return;
     add(realizado ? p.dtpago : p.venc, 'desp', p.valParc || 0,
-      { nome: getFornNome(p.forn) + parcTxt(p), catId: p.catId, status: p.isPago ? 'Pago' : 'A pagar' });
+      { origem: 'pagar', id: p.lancId, nome: getFornNome(p.forn) + parcTxt(p), catId: p.catId, status: p.isPago ? 'Pago' : 'A pagar' });
   });
   return porDia;
 }
@@ -18546,31 +19108,21 @@ function renderFluxoDiario() {
 
 function abrirDiaFluxoDiario(d) {
   if (!_fcdItensCache) return;
-  const { porDia, ano, mes } = _fcdItensCache;
+  const { porDia, ano, mes, base } = _fcdItensCache;
   const dia = porDia[d];
-  if (!dia || !dia.itens.length) return;
-  const itens = [...dia.itens].sort((a, b) => (a.tipo === b.tipo ? b.valor - a.valor : (a.tipo === 'rec' ? -1 : 1)));
-  document.getElementById('fcd-dia-titulo').textContent =
-    `Lançamentos de ${String(d).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
-  const rows = itens.map(it => `<tr>
-      <td>${it.tipo === 'rec' ? '<span class="badge badge-green">Receita</span>' : '<span class="badge badge-red">Despesa</span>'}</td>
-      <td>${it.nome || '—'}</td>
-      <td style="color:#78716c">${it.catId ? getDreCatNome(it.catId) : '—'}</td>
-      <td style="color:#78716c">${it.status || ''}</td>
-      <td style="text-align:right;font-family:'DM Mono',monospace" class="${it.tipo === 'rec' ? 'dfc-val-pos' : 'dfc-val-neg'}">${it.tipo === 'rec' ? '' : '− '}${fmtBRL(it.valor)}</td>
-    </tr>`).join('');
-  const r = dia.rec - dia.desp;
-  document.getElementById('fcd-dia-corpo').innerHTML = `
-    <div class="table-scroll"><table class="fcd-dia-lista">
-      <thead><tr><th>Tipo</th><th>Cliente / Fornecedor</th><th>Categoria</th><th>Status</th><th style="text-align:right">Valor</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>
-    <div style="display:flex;gap:18px;justify-content:flex-end;margin-top:12px;font-size:13px;">
-      <span>Receita: <b class="dfc-val-pos">${fmtBRL(dia.rec)}</b></span>
-      <span>Despesa: <b class="dfc-val-neg">${fmtBRL(dia.desp)}</b></span>
-      <span>Resultado: <b style="color:${r >= 0 ? '#166534' : '#dc2626'}">${(r < 0 ? '-' : '') + fmtBRL(Math.abs(r))}</b></span>
-    </div>`;
-  openModal('modal-fcd-dia');
+  if (!dia || (!dia.itens.length && !_ddKeep)) return;
+  const dataStr = `${ano}-${String(mes).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const itens = dia.itens.map(it => Object.assign({}, it, { dir: it.tipo === 'rec' ? 'in' : 'out', data: it.data || dataStr }));
+  const baseTxt = { realizado: 'Realizado', previsto: 'Previsto (vencimento)', competencia: 'Competência' }[base] || '';
+  const bancoSel = (document.getElementById('fcd-banco') || {}).value || '';
+  const sem = new Date(ano, mes - 1, d).toLocaleDateString('pt-BR', { weekday: 'long' });
+  ddAbrir({
+    eyebrow: 'Fluxo de caixa diário · Detalhamento',
+    titulo: `Movimentações de ${String(d).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`,
+    chips: [sem.charAt(0).toUpperCase() + sem.slice(1), baseTxt, bancoSel ? getBancoNome(bancoSel) : 'Consolidado'],
+    itens, modo: 'fluxo', tom: '', mostrarCat: true,
+    reabrir: () => { renderFluxoDiario(); abrirDiaFluxoDiario(d); }
+  });
 }
 
 function imprimirFluxoDiario() {
