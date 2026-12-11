@@ -16036,7 +16036,9 @@ const DD_ICO = {
   conta: DD_SVG('<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/>'),
   in:   DD_SVG('<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'),
   out:  DD_SVG('<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>'),
-  dia:  DD_SVG('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>')
+  dia:  DD_SVG('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'),
+  box:  DD_SVG('<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="21"/>'),
+  lista: DD_SVG('<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>')
 };
 
 const DD_ORIGENS = {
@@ -16044,7 +16046,9 @@ const DD_ORIGENS = {
   receber: { rot: 'Contas a Receber',  cor: '#16a34a' },
   dfc:     { rot: 'Lançamento DFC',    cor: '#2563eb' },
   cartao:  { rot: 'Cartão de crédito', cor: '#ea580c' },
-  fatura:  { rot: 'Fatura do cartão',  cor: '#ea580c' }
+  fatura:  { rot: 'Fatura do cartão',  cor: '#ea580c' },
+  estoque: { rot: 'Controle de Estoque', cor: '#7c3aed' },
+  estvar:  { rot: 'Variação do Estoque', cor: '#7c3aed' }
 };
 
 function ddEsc(s) {
@@ -16057,6 +16061,8 @@ function ddStatusCls(st) {
   if (s === 'pago' || s === 'recebido') return 'ok';
   if (s === 'a pagar') return 'pp';
   if (s === 'a receber') return 'pr';
+  if (s === 'estoque caiu') return 'pp';
+  if (s === 'estoque subiu') return 'ok';
   return 'nt';
 }
 function ddStatusTxt(st) {
@@ -16072,6 +16078,7 @@ function ddDiaSemana(d) {
 
 // Descobre o registro original (tabela + linha) por trás de um item da lista
 function ddFonte(it) {
+  if (it && it.origem === 'estvar') return { tipo: 'estvar', reg: { mes: it.mes } };
   if (!it || !it.id) return { tipo: it ? (it.origem || '') : '', reg: null };
   if (it.origem === 'cartao') {
     const cid = String(it.id).replace(/^cc:/, '');
@@ -16083,6 +16090,7 @@ function ddFonte(it) {
   }
   if (it.origem === 'receber') return { tipo: 'receber', reg: (db.lancreceber || []).find(x => x.id === it.id) || null };
   if (it.origem === 'dfc') return { tipo: 'dfc', reg: (db.dfc_lans || []).find(x => x.id === it.id) || null };
+  if (it.origem === 'estoque') return { tipo: 'estoque', reg: (typeof estDb !== 'undefined' ? (estDb.lancs || []) : []).find(x => x.id === it.id) || null };
   return { tipo: it.origem || '', reg: null };
 }
 
@@ -16134,6 +16142,14 @@ function ddRender() {
       + kpi('Saídas', fmtBRL(vS), 'despesas do dia', '#dc2626', '#dc2626')
       + kpi('Resultado', (r < 0 ? '− ' : '') + fmtBRL(Math.abs(r)), r >= 0 ? 'sobra de caixa' : 'falta de caixa', r >= 0 ? '#16a34a' : '#dc2626', r >= 0 ? '#15803d' : '#dc2626');
     segs = [['todos', 'Todos', itens.length], ['in', 'Entradas', ent.length], ['out', 'Saídas', sai.length]];
+  } else if (modo === 'estoque') {
+    const neg = itens.filter(i => (Number(i.valor) || 0) < 0), pos = itens.filter(i => (Number(i.valor) || 0) > 0);
+    const vN = soma(neg), vP = soma(pos), liq = vN + vP;
+    kpis = kpi('Itens', String(itens.length), 'produto(s) com variação', '#7c3aed')
+      + kpi('Reduções', '− ' + fmtBRL(Math.abs(vN)), `${plural(neg.length, 'produto caiu', 'produtos caíram')}`, '#dc2626', '#dc2626')
+      + kpi('Aumentos', '+ ' + fmtBRL(vP), `${plural(pos.length, 'produto subiu', 'produtos subiram')}`, '#16a34a', '#15803d')
+      + kpi('Variação líquida', (liq < 0 ? '− ' : '+ ') + fmtBRL(Math.abs(liq)), 'somada ao CPV no DRE', '#7c3aed');
+    segs = [['todos', 'Todos', itens.length], ['neg', 'Caiu', neg.length], ['pos', 'Subiu', pos.length]];
   } else if (modo === 'realizado') {
     const tot = soma(itens);
     const maior = itens.reduce((m, it) => (!m || Math.abs(it.valor) > Math.abs(m.valor)) ? it : m, null);
@@ -16143,11 +16159,12 @@ function ddRender() {
       + kpi('Maior lançamento', fmtBRL(maior ? maior.valor : 0), maior ? (maior.nome && maior.nome !== '—' ? maior.nome : fmtDate(maior.data)) : '—', '#ea580c');
     segs = [];
   } else {
-    const conf = itens.filter(i => ddConfirmado(i.status)), pend = itens.filter(i => !ddConfirmado(i.status));
-    const tot = soma(itens), vC = soma(conf), vP = tot - vC;
+    const conf = itens.filter(i => ddConfirmado(i.status)), pend = itens.filter(i => !ddConfirmado(i.status) && i.origem !== 'estvar');
+    const ajustes = itens.filter(i => i.origem === 'estvar'), vA = soma(ajustes);
+    const tot = soma(itens), vP = soma(pend), vC = soma(conf);
     const pct = Math.abs(tot) > 0.005 ? Math.max(0, Math.min(100, vC / tot * 100)) : 0;
-    kpis = kpi('Lançamentos', String(itens.length), `${plural(conf.length, 'confirmado', 'confirmados')} · ${plural(pend.length, 'pendente', 'pendentes')}`, '#a8a29e')
-      + kpi('Total do período', fmtBRL(tot), 'soma dos lançamentos', '#ea580c')
+    kpis = kpi('Lançamentos', String(itens.length - ajustes.length), `${plural(conf.length, 'confirmado', 'confirmados')} · ${plural(pend.length, 'pendente', 'pendentes')}${ajustes.length ? ' · + ajuste de estoque' : ''}`, '#a8a29e')
+      + kpi('Total do período', fmtBRL(tot), ajustes.length ? `inclui ${fmtBRL(vA)} de variação de estoque` : 'soma dos lançamentos', '#ea580c')
       + kpi('Já confirmado', fmtBRL(vC), `${pct.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}% do total`, '#16a34a', '#15803d', `<div class="dd-bar"><i style="width:${pct.toFixed(1)}%"></i></div>`)
       + kpi('Ainda pendente', fmtBRL(vP), pend.length ? plural(pend.length, 'lançamento em aberto', 'lançamentos em aberto') : 'nada em aberto', '#d97706', '#d97706');
     segs = [['todos', 'Todos', itens.length], ['conf', 'Confirmados', conf.length], ['pend', 'Pendentes', pend.length]];
@@ -16168,6 +16185,8 @@ function ddRender() {
     if (f === 'pend' && ddConfirmado(it.status)) return false;
     if (f === 'in' && it.dir !== 'in') return false;
     if (f === 'out' && it.dir === 'in') return false;
+    if (f === 'neg' && !((Number(it.valor) || 0) < 0)) return false;
+    if (f === 'pos' && !((Number(it.valor) || 0) > 0)) return false;
     if (q) {
       const o = DD_ORIGENS[ddFonte(it).tipo];
       const txt = ddNorm([it.nome, it.prod, it.parc, it.catId ? getDreCatNome(it.catId) : '', ddStatusTxt(it.status), o ? o.rot : '', fmtDate(it.data), fmtBRL(it.valor)].join(' '));
@@ -16198,7 +16217,9 @@ function ddRender() {
   const tfoot = document.getElementById('dd-tfoot');
   if (!tbody) return;
   if (!itens.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="dd-empty"><b>Nenhum lançamento compõe este valor</b>Os lançamentos podem ter sido excluídos ou reclassificados.</td></tr>`;
+    tbody.innerHTML = modo === 'estoque'
+      ? `<tr><td colspan="6" class="dd-empty"><b>Nenhuma variação de estoque neste período</b>Não há contagem de estoque lançada que altere o saldo.</td></tr>`
+      : `<tr><td colspan="6" class="dd-empty"><b>Nenhum lançamento compõe este valor</b>Os lançamentos podem ter sido excluídos ou reclassificados.</td></tr>`;
     if (tfoot) tfoot.innerHTML = '';
     return;
   }
@@ -16211,14 +16232,17 @@ function ddRender() {
     const f = ddFonte(it);
     const o = DD_ORIGENS[f.tipo] || { rot: '—', cor: '#d6d3d1' };
     const temNome = it.nome && it.nome !== '—';
-    const vazio = it.origem === 'receber' ? 'Sem cliente informado' : it.origem === 'dfc' ? 'Sem descrição' : 'Sem fornecedor informado';
+    const vazio = it.origem === 'estoque' ? 'Produto sem descrição' : it.origem === 'receber' ? 'Sem cliente informado' : it.origem === 'dfc' ? 'Sem descrição' : 'Sem fornecedor informado';
     const meta = [it.prod, catNome(it), it.parc].filter(x => x && x !== '—').map(ddEsc).join(' · ');
     const v = Number(it.valor) || 0;
     let valHtml;
     if (modo === 'fluxo') valHtml = `<td class="dd-val ${it.dir === 'in' ? 'pos' : 'neg'}">${it.dir === 'in' ? '+ ' : '− '}${fmtBRL(Math.abs(v))}</td>`;
+    else if (modo === 'estoque') valHtml = `<td class="dd-val ${v < 0 ? 'neg' : 'pos'}">${v < 0 ? '− ' : '+ '}${fmtBRL(Math.abs(v))}</td>`;
     else valHtml = `<td class="dd-val${v < 0 ? ' neg' : ''}">${fmtBRL(v)}</td>`;
     let acoes;
-    if (!f.reg) acoes = `<span class="dd-hint" title="Registro de origem não encontrado">—</span>`;
+    if (f.tipo === 'estvar') acoes = `<button class="dd-ib" onclick="ddEditar(${i})" title="Ver os produtos que formam a variação">${DD_ICO.lista}</button>`;
+    else if (!f.reg) acoes = `<span class="dd-hint" title="Registro de origem não encontrado">—</span>`;
+    else if (f.tipo === 'estoque') acoes = `<button class="dd-ib" onclick="ddEditar(${i})" title="Abrir no Lançamento Mensal de Estoque">${DD_ICO.edit}</button><button class="dd-ib del" onclick="ddExcluir(${i})" title="Excluir a contagem de estoque deste mês">${DD_ICO.del}</button>`;
     else if (f.tipo === 'cartao' || f.tipo === 'fatura')
       acoes = `<button class="dd-ib cc" onclick="ddIrCartao(${i})" title="Abrir no cartão de crédito (editar/excluir por lá)">${DD_ICO.card}</button>`;
     else acoes = `<button class="dd-ib" onclick="ddEditar(${i})" title="Editar lançamento">${DD_ICO.edit}</button><button class="dd-ib del" onclick="ddExcluir(${i})" title="Excluir lançamento">${DD_ICO.del}</button>`;
@@ -16237,8 +16261,11 @@ function ddRender() {
     if (modo === 'fluxo') {
       const r = vis.reduce((s, it) => s + (it.dir === 'in' ? 1 : -1) * (Number(it.valor) || 0), 0);
       totTxt = `<td class="dd-val ${r >= 0 ? 'pos' : 'neg'}">${r >= 0 ? '+ ' : '− '}${fmtBRL(Math.abs(r))}</td>`;
+    } else if (modo === 'estoque') {
+      const r = soma(vis);
+      totTxt = `<td class="dd-val ${r < 0 ? 'neg' : 'pos'}">${r < 0 ? '− ' : '+ '}${fmtBRL(Math.abs(r))}</td>`;
     } else totTxt = `<td class="dd-val">${fmtBRL(soma(vis))}</td>`;
-    const rot = vis.length === itens.length ? `Total · ${plural(vis.length, 'lançamento', 'lançamentos')}` : `Total filtrado · ${vis.length} de ${itens.length} lançamentos`;
+    const rot = modo === 'estoque' ? `Variação total · ${plural(vis.length, 'item', 'itens')}` : vis.length === itens.length ? `Total · ${plural(vis.length, 'lançamento', 'lançamentos')}` : `Total filtrado · ${vis.length} de ${itens.length} lançamentos`;
     tfoot.innerHTML = `<tr><td colspan="2">${rot}</td><td class="dd-c-orig"></td><td class="dd-c-st"></td>${totTxt}<td></td></tr>`;
   }
 }
@@ -16300,9 +16327,11 @@ function ddEdicaoAberta() {
 function ddEditar(i) {
   const it = _dd && _dd.vis[i]; if (!it) return;
   const f = ddFonte(it);
+  if (f.tipo === 'estvar') { abrirDetalheVarEstoque(String(it.mes)); return; }
   if (!f.reg) { ddToast('Lançamento não encontrado — ele pode ter sido excluído.', true); return; }
   if (f.tipo === 'cartao' || f.tipo === 'fatura') { ddIrCartao(i); return; }
   if (f.tipo === 'dfc') { ddEditarDfc(f.reg); return; }
+  if (f.tipo === 'estoque') { ddIrEstoque(i); return; }
   // Fecha o detalhe, abre o formulário completo de edição e, quando ele
   // for fechado (salvando ou cancelando), reabre o detalhe atualizado.
   _ddAguardaEdicao = true;
@@ -16374,7 +16403,19 @@ function ddExcluir(i) {
   const f = ddFonte(it);
   if (!f.reg) { ddToast('Lançamento não encontrado — ele pode já ter sido excluído.', true); return; }
   if (f.tipo === 'cartao' || f.tipo === 'fatura') { ddIrCartao(i); return; }
-  _dd.excluir = { f };
+  _dd.excluir = { f, it };
+  if (f.tipo === 'estoque') {
+    const v = Number(it.valor) || 0;
+    ddAbrirOv(`<div class="dd-dlg" role="alertdialog">
+      <div class="dd-dlg-ico">${DD_ICO.del}</div>
+      <h4>Excluir a contagem de estoque?</h4>
+      <p>Será apagado o saldo lançado para este produto em <b>${meses[it.mes]} / ${String(it.data).slice(0, 4)}</b> (Controle de Estoque → Lançamento Mensal). A variação deste produto no mês volta a zero.</p>
+      <p class="dd-warn">⚠ Os meses seguintes passam a partir do saldo anterior — se houver contagem em meses posteriores, a variação deles pode mudar.</p>
+      <div class="dd-resumo"><div><div class="dd-nome">${ddEsc(it.nome)}</div><div class="dd-meta">${ddEsc(it.prod || '')}</div></div><div class="dd-val ${v < 0 ? 'neg' : 'pos'}">${v < 0 ? '− ' : '+ '}${fmtBRL(Math.abs(v))}</div></div>
+      <div class="acts"><button class="dd-btn" onclick="ddFecharOv()">Cancelar</button><button class="dd-btn dan" id="dd-btn-del" onclick="ddConfirmarExclusao()">${DD_ICO.del}Excluir contagem</button></div>
+    </div>`);
+    return;
+  }
   const o = DD_ORIGENS[f.tipo] || { rot: '' };
   const r = f.reg;
   const nParc = Number(r.parcelas) || 1;
@@ -16391,6 +16432,17 @@ function ddExcluir(i) {
 }
 async function ddConfirmarExclusao() {
   const x = _dd && _dd.excluir; if (!x) return;
+  if (x.f.tipo === 'estoque') {
+    const btnE = document.getElementById('dd-btn-del');
+    if (btnE) { btnE.disabled = true; btnE.textContent = 'Excluindo…'; }
+    const idE = x.f.reg.id;
+    const okE = await sbFetch('est_lancamentos', 'DELETE', null, `?id=eq.${idE}`);
+    if (!okE) { ddFecharOv(); alert('❌ Não foi possível excluir a contagem de estoque.' + (typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : '')); return; }
+    estDb.lancs = (estDb.lancs || []).filter(l => l.id !== idE);
+    ddRecalcVarEstoque();
+    ddFecharOv(); ddReabrir(); ddToast('Contagem de estoque excluída.');
+    return;
+  }
   const MAP = { pagar: ['lancamentos', 'lancamentos'], receber: ['lancreceber', 'lancreceber'], dfc: ['dfc_lancamentos', 'dfc_lans'] };
   const m = MAP[x.f.tipo]; if (!m) { ddFecharOv(); return; }
   const btn = document.getElementById('dd-btn-del');
@@ -16408,6 +16460,76 @@ async function ddConfirmarExclusao() {
   ddFecharOv();
   ddReabrir();
   ddToast('Lançamento excluído.');
+}
+
+// ── Variação do Estoque (vem do Controle de Estoque, não de lançamentos) ──
+// Recalcula o mapa usado pelo DRE a partir dos dados de estoque já carregados.
+function ddRecalcVarEstoque() {
+  try { _estIdx = null; } catch (e) {}
+  if (typeof dreVarEstoque === 'undefined' || typeof estDb === 'undefined') return;
+  const anos = new Set(Object.keys(dreVarEstoque).map(Number));
+  const sel = document.getElementById('dre-ano'); if (sel && sel.value) anos.add(Number(sel.value));
+  anos.forEach(ano => {
+    if (!ano) return;
+    const mapa = {};
+    for (let m = 1; m <= 12; m++) {
+      let ini = 0, fim = 0;
+      estDb.produtos.forEach(p => { const s = estSaldoMes(p, ano, m); ini += s.iniV; fim += s.fimV; });
+      const v = Math.round((fim - ini) * 100) / 100;
+      if (Math.abs(v) >= 0.005) mapa[m] = v;
+    }
+    dreVarEstoque[ano] = mapa;
+  });
+}
+// Itens de variação por produto (o que forma o número da linha "Variação do Estoque")
+function ddItensVarEstoque(ano, listaMeses) {
+  const itens = [];
+  const prods = (typeof estDb !== 'undefined' && estDb.produtos) ? estDb.produtos : [];
+  listaMeses.forEach(m => {
+    const fimMes = `${ano}-${String(m).padStart(2, '0')}-${String(new Date(ano, m, 0).getDate()).padStart(2, '0')}`;
+    prods.forEach(p => {
+      const s = estSaldoMes(p, ano, m);
+      const v = Math.round((s.fimV - s.iniV) * 100) / 100;
+      if (Math.abs(v) < 0.005) return;
+      itens.push({
+        origem: 'estoque', id: s.atual ? s.atual.id : '', prodId: p.id, mes: m, data: fimMes,
+        nome: (p.codigo ? p.codigo + ' — ' : '') + (p.descricao || ''),
+        prod: `Inicial ${fmtBRL(s.iniV)} → Final ${fmtBRL(s.fimV)}`,
+        parc: s.atual ? `Contagem: ${estFmtQtd(s.atual.qtd)} × ${fmtBRL(estNum(s.atual.custo_unit))}` : '',
+        valor: v, status: v < 0 ? 'Estoque caiu' : 'Estoque subiu'
+      });
+    });
+  });
+  return itens;
+}
+function abrirDetalheVarEstoque(mesesArg) {
+  const ano = _dreAnoCache || parseInt((document.getElementById('dre-ano') || {}).value);
+  const lista = String(mesesArg).split(',').map(Number).filter(Boolean);
+  const periodo = lista.length === 1 ? `${meses[lista[0]]} / ${ano}` : `Ano ${ano}`;
+  ddAbrir({
+    eyebrow: 'DRE · Variação do Estoque',
+    titulo: 'Variação do Estoque',
+    chips: [periodo, 'Vem do Controle de Estoque', 'Somada ao CPV'],
+    itens: ddItensVarEstoque(ano, lista), modo: 'estoque', tom: '', mostrarCat: false,
+    reabrir: () => { renderDre(); abrirDetalheVarEstoque(mesesArg); }
+  });
+}
+// Abre o Lançamento Mensal de Estoque já no mês e produto do item
+function ddIrEstoque(i) {
+  const it = _dd && _dd.vis[i]; if (!it) return;
+  const ano = String(it.data).slice(0, 4), mes = String(it.mes);
+  ddFechar();
+  showPage('est-lancamentos');
+  const aplicar = () => {
+    const a = document.getElementById('est-l-ano'), m = document.getElementById('est-l-mes');
+    if (!a || !m) return;
+    if (![...a.options].some(o => o.value === ano)) a.add(new Option(ano, ano));
+    a.value = ano; m.value = mes; m.dataset.init = '1';
+    if (typeof estRenderLancamentos === 'function') estRenderLancamentos();
+    const row = document.getElementById('est-row-' + it.prodId);
+    if (row) { row.scrollIntoView({ block: 'center' }); row.style.transition = 'background .4s'; row.style.background = '#fff1e6'; setTimeout(() => { row.style.background = ''; }, 2600); }
+  };
+  setTimeout(aplicar, 60); setTimeout(aplicar, 700);
 }
 
 // Despesas de cartão são editadas na tela do cartão (fatura)
@@ -18288,10 +18410,12 @@ function renderDre() {
       const val = parseFloat(mapaAno[mes]) || 0;
       const cor = val < 0 ? '#dc2626' : '#1f2937';
       const disp = Math.abs(val) < 0.005 ? '<span class="dfc-val-zero">—</span>' : `<span style="color:${cor}">${fmtContabil(val)}</span>`;
+      if (Math.abs(val) >= 0.005) return `<td class="dre-cell-click" onclick="abrirDetalheVarEstoque('${mes}')" title="Ver os produtos que formam a variação (Controle de Estoque)">${disp}</td>` + pctCell(val, mes, false);
       return `<td title="Vem da tela Controle de Estoque → Variação do Estoque">${disp}</td>` + pctCell(val, mes, false);
     }).join('');
     let soma = 0; mesesVisiveis.forEach(mes => { soma += parseFloat(mapaAno[mes]) || 0; });
-    const totalCell = `<td class="dfc-col-total">${Math.abs(soma) < 0.005 ? '<span class="dfc-val-zero">—</span>' : (soma > 0 ? '+ ' : '− ') + fmtBRL(Math.abs(soma))}</td>`;
+    const totalCell = Math.abs(soma) < 0.005 ? `<td class="dfc-col-total"><span class="dfc-val-zero">—</span></td>`
+      : `<td class="dfc-col-total dre-cell-click" onclick="abrirDetalheVarEstoque('${mesesVisiveis.join(',')}')" title="Ver os produtos que formam a variação">${(soma > 0 ? '+ ' : '− ') + fmtBRL(Math.abs(soma))}</td>`;
     return `<tr class="dfc-row-sub"><td>${g.nome}</td>${cells}${totalCell}${pctCell(soma, 'total', false)}</tr>`;
   };
 
@@ -18650,6 +18774,18 @@ function abrirDetalheDreGrupo(grupoId, mes, catId) {
     periodoTxt = `${meses[mes]} / ${_dreAnoCache}`;
   }
   if (catId) itens = itens.filter(it => catId === '__sem_categoria__' ? !it.catId : it.catId === catId);
+  // A Variação do Estoque é somada ao CPV sem ser lançamento: mostra como linha própria
+  if (!catId && grupoId === getGrupoCpvId() && getGrupoVarEstoqueId()) {
+    const mapa = dreVarEstoque[_dreAnoCache] || {};
+    const ms = mes === 'total' ? [1,2,3,4,5,6,7,8,9,10,11,12] : [mes];
+    ms.forEach(m => {
+      const v = parseFloat(mapa[m]) || 0;
+      if (Math.abs(v) < 0.005) return;
+      const ult = new Date(_dreAnoCache, m, 0).getDate();
+      itens = itens.concat([{ origem: 'estvar', mes: m, data: `${_dreAnoCache}-${String(m).padStart(2, '0')}-${String(ult).padStart(2, '0')}`,
+        nome: 'Variação do Estoque', prod: 'Ajuste vindo do Controle de Estoque (não é lançamento)', valor: v, status: 'Ajuste' }]);
+    });
+  }
   const tom = grupo && grupo.tipo === 'entrada' ? 'in' : (grupo && grupo.tipo === 'saida' ? 'out' : '');
   ddAbrir({
     eyebrow: catId ? 'DRE · Detalhamento da categoria' : 'DRE · Detalhamento da conta',
